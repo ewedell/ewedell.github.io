@@ -1,0 +1,67 @@
+{
+  "updated": "2026-12-06",
+  "profile": "https://scholar.google.com/citations?user=TA-2sd0AAAAJ&hl=en",
+  "citations": 106,
+  "h_index": 5,
+  "i10_index": 3,
+  "per_year": [
+    {
+      "year": 2021,
+      "citations": 2
+    },
+    {
+      "year": 2022,
+      "citations": 12
+    },
+    {
+      "year": 2023,
+      "citations": 16
+    },
+    {
+      "year": 2024,
+      "citations": 12
+    },
+    {
+      "year": 2025,
+      "citations": 34
+    },
+    {
+      "year": 2026,
+      "citations": 29
+    }
+  ],
+  "papers": {
+    "17886567727414323311": {
+      "title": "Center–periphery structure in research communities",
+      "citations": 42
+    },
+    "12911586867405934236": {
+      "title": "SCAMPP: scaling alignment-based phylogenetic placement to large trees",
+      "citations": 28
+    },
+    "11462105373143681199": {
+      "title": "Scalable and accurate phylogenetic placement using pplacer-XR",
+      "citations": 15
+    },
+    "4505879241081408106": {
+      "title": "BSCAMPP: batch-scaled phylogenetic placement on large trees",
+      "citations": 7
+    },
+    "3308394324546610284": {
+      "title": "TIPP3 and TIPP3-fast: Improved abundance profiling in metagenomics",
+      "citations": 7
+    },
+    "13349895012077971971": {
+      "title": "FastEnsemble: Scalable ensemble clustering on large networks",
+      "citations": 3
+    },
+    "6439494667752595507": {
+      "title": "BATCH-SCAMPP: Scaling phylogenetic placement methods to place many sequences",
+      "citations": 3
+    },
+    "16746091696469187698": {
+      "title": "FastEnsemble: A New Scalable Ensemble Clustering Method",
+      "citations": 1
+    }
+  }
+}

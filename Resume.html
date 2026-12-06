@@ -4,257 +4,142 @@ title: Curriculum Vitae
 ---
 <head>
 <style>
-	/* Everything is in `page_style.css` */
+  /* Shared styles are in pages_style.css */
+  .cv-row { display: flex; gap: 1.5em; margin-bottom: 4mm; }
+  .cv-when { flex: 0 0 9.5em; color: #555; }
+  .cv-what { flex: 1; }
+  .cv-what ul { margin: 2px 0 0 0; padding-left: 1.2em; }
+  @media (max-width: 600px) {
+    .cv-row { flex-direction: column; gap: 0; }
+  }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
 
 <p style="margin-bottom:1cm;">
-    Here is a pdf version of my <a href="{{site.baseurl}}/assets/PDFs/Eleanor_s_Resume.pdf" target="_blank" rel="noopener noreferrer">CV</a> (last updated Oct 2025). 
+  <a class="button-link" href="{{ site.baseurl }}/assets/PDFs/Eleanor_Wedell_CV.pdf" target="_blank" rel="noopener noreferrer">
+    <span class="button"><i class="fas fa-file-pdf"></i> Download CV (PDF)</span>
+  </a>
+  &nbsp;Last updated October 2026.
 </p>
 
-
 <hr>
-
-
-<h2>Current Position</h2>
-
-
-<div class="row">
-  <div class="column left">
-    <a href="https://illinois.edu/" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/logos/UIUC.png" alt="logo UIUC" /></a>
-  </div>
-  <div class="column right">
-    <div><strong>University of Illinois Urbana-Champaign</strong></div>
-    <div>Research Assistant, 2020 - 2025</div>
-	<div><a href="https://tandy.cs.illinois.edu/students.html" target="_blank" rel="noopener noreferrer">Computational Biology Research Group (Warnow Lab)</a></div>
-  <div><a href="https:/siebelschool.illinois.edu/" target="_blank" rel="noopener noreferrer">Siebel School of Computing and Data Science</a></div>
-  </div>
-</div>
-
-
-
-<hr>
-<!-- 
-
-<h2>Previous Positions</h2>
-
-
-<div class="row">
-  <div class="column left">
-    <a href="https://www.llnl.gov/" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/logos/LLNL.png" alt="logo LLNL"/></a>
-  </div>
-  <div class="column right">
-    <div><strong>LLNL</strong> (Lawrence Livermore National Laboratory)</div>
-    <div>Machine Learning Research Scientist Intern, 2024</div>
-    <div><a href="https://pls.llnl.gov/research-and-development/physics" target="_blank" rel="noopener noreferrer">Design Physics group</a></div>
-    <div>Machine Learning for Uncertainty Quantification</div>
-  </div>
-</div>
-
-
-
-<div class="row">
-  <div class="column left">
-    <a href="https://www.ll.mit.edu/" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/logos/MITLL.png" alt="logo MITLL"/></a>
-  </div>
-  <div class="column right">
-    <div><strong>MITLL</strong> (MIT Lincoln Laboratory)</div>
-    <div>Controls Research Scientist Intern, 2023</div>
-    <div><a href="https://www.ll.mit.edu/r-d/engineering/control-and-autonomous-systems-engineering" target="_blank" rel="noopener noreferrer">Control and Autonomous Systems group</a></div>
-    <div>Adaptive Control of UAV</div>
-  </div>
-</div>
-
-
-
-<div class="row">
-  <div class="column left">
-    <a href="https://www.erdc.usace.army.mil/Locations/CERL/" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/logos/CERL.PNG" alt="logo CERL" /></a>
-  </div>
-  <div class="column right">
-    <div><strong>CERL</strong> (Construction Engineering Research Laboratory)</div>
-    <div>Robotics Research Engineer, 2020 - 2021</div>
-	  <div><a href="https://www.erdc.usace.army.mil/Locations/CERL/" target="_blank" rel="noopener noreferrer">Robotic Systems group</a></div>
-    <div>Control of Medical Evacuation Robot</div>
-  </div>
-</div>
-
-
-<div class="row">
-  <div class="column left">
-    <a href="https://www.asu.edu/" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/logos/ASU.png" alt="logo ASU" /></a>
-  </div>
-  <div class="column right">
-    <div><strong>Arizona State University</strong> (Construction Engineering Research Laboratory)</div>
-    <div>Research Assistant, 2018 - 2020</div>
-	  <div><a href="https://idealab.asu.edu/" target="_blank" rel="noopener noreferrer">IDEAlab</a></div>
-    <div><a href="https://robotics.asu.edu/" target="_blank" rel="noopener noreferrer">Department of ASU Robotics</a></div>
-  </div>
-</div>
-
-
-<hr> -->
-<!-- 
 <h2>Education</h2>
-    
-<div class="row">
-  <div class="column left">
-    <a href="https://illinois.edu/" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/logos/UIUC.png" alt="logo UIUC" /></a>
-  </div>
-  <div class="column right">
-    <strong>University of Illinois Urbana-Champaign</strong>, Champaign-Urbana, IL <br>
-    Ph.D., Aerospace Engineering, 2020 - 2025 <br>
-    Thesis: <a>Reachable Predictive Control: A Novel Control Algorithm for Nonlinear Systems with Unknown Dynamics (Currently being written)</a> <br>
-    Advisor: <a href="https://mornik.web.illinois.edu/" target="_blank" rel="noopener noreferrer">Prof. Melkior Ornik</a> <br>
+
+<div class="cv-row">
+  <div class="cv-when">2022 &ndash; May 2027 (expected)</div>
+  <div class="cv-what">
+    <strong>PhD, Computer Science</strong>, University of Illinois Urbana-Champaign<br>
+    Advisor: <a href="https://tandy.cs.illinois.edu/" target="_blank" rel="noopener noreferrer">Tandy Warnow</a>
   </div>
 </div>
-    
-
-
-<div class="row">
-  <div class="column left">
-    <a href="https://www.asu.edu/" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/logos/ASU.png" alt="logo ASU" /></a>
-  </div>
-  <div class="column right">
-    <strong>Arizona State University</strong>, Tempe, AZ <br>
-    M.S., Electrical and Computer Engineering, 2018 - 2020 <br>
-    M.S., Robotic Systems Engineering, 2018 - 2020 <br>
-    Thesis: <a href="https://www.proquest.com/openview/72e75d2ba02900d94615c6bd70827a04/1?pq-origsite=gscholar&cbl=18750&diss=y" target="_blank" rel="noopener noreferrer">Design, Model, and Control of a Low-cost 3 Degree of Freedom Balancing Laminate Leg with an Actively Controlled Ankle Using Fundamental Controls Concepts</a> <br>
-    Advisor: <a href="https://www.danaukes.com/" target="_blank" rel="noopener noreferrer">Prof. Dan Aukes</a> <br>
+<div class="cv-row">
+  <div class="cv-when">2020 &ndash; 2022</div>
+  <div class="cv-what">
+    <strong>MS, Computer Science</strong>, University of Illinois Urbana-Champaign<br>
+    Thesis: <a href="https://www.ideals.illinois.edu/items/124753" target="_blank" rel="noopener noreferrer">SCAMPP: Scalable Alignment-based Phylogenetic Placement</a>
   </div>
 </div>
-    
-    
-<div class="row">
-  <div class="column left">
-    <a href="https://drexel.edu/" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/logos/Drexel.png" alt="logo Drexel" /></a>
-  </div>
-  <div class="column right">
-    <div><strong>Drexel University</strong>, Philadelphia, PA</div>
-    <div>B.S., Electrical Engineering</div>
-    <div>2010 - 2015</div>
+<div class="cv-row">
+  <div class="cv-when">2013 &ndash; 2015</div>
+  <div class="cv-what">
+    <strong>BS, Mathematics</strong>, cum laude, Drexel University
   </div>
 </div>
 
-
-
-<hr> -->
-
-<!-- <h2>Skills</h2>
-
-<div class="row">
-  <div class="column left">
-    Languages:
-  </div>
-  <div class="column right">
-    English (fluent), Farsi (moderate)
-  </div>
-</div>
-
-<div class="row">
-  <div class="column left">
-    Coding:
-  </div>
-  <div class="column right">
-    <details>
-		<summary>
-			Python (MuJoCo, PyTorch, Numpy, SciPy, Matplotlib) 
-		</summary> -->
-		<!--<a href="https://github.com/Jean-BaptisteBouvier/learn-and-control" target="_blank" rel="noopener noreferrer">Github</a> to learn the dynamics and policy for an inverted pendulum, <br>-->
-		<!-- a href="https://github.com/Jean-BaptisteBouvier/DDPG-Pendulum" target="_blank" rel="noopener noreferrer">Github</a> to stabilize an inverted pendulum with DDPG. -->
-	<!-- </details>
-
-	<details>
-		<summary>
-			C++ (MuJoCo)
-		</summary>
-		Currently applying Reachable Predictive Control algorithm using MuJoCo simulator
-	</details>
-
-	
-	<details>
-		<summary>
-			html, CSS, JavaScript
-		</summary>
-		<a href="https://github.com/TahaShafa/tahashafa.github.io" target="_blank" rel="noopener noreferrer">Github</a> for this website.
-	</details>	
-	
-	<details>
-		<summary>
-			MATLAB
-		</summary> -->
-		<!-- a href="https://github.com/Jean-BaptisteBouvier/Spacecraft-Resilience" target="_blank" rel="noopener noreferrer">Github</a> to implement resilient trajectory tracking for a spacecraft, <br> -->
-		<!-- a href="https://github.com/Jean-BaptisteBouvier/Spacecraft-video" target="_blank" rel="noopener noreferrer">Github</a> to generate a spacecraft video. -->
-	<!-- </details>
-	
-	<details>
-		<summary>
-			LaTex
-		</summary> -->
-		<!-- a href="https://arxiv.org/search/?query=0000-0003-3116-7252&searchtype=orcid" target="_blank" rel="noopener noreferrer">ArXiv</a> to my LaTex papers. -->
-	<!-- </details>
-	
-  </div>
-</div> -->
-
-<!-- 
 <hr>
+<h2>Experience</h2>
 
-
-<h2>Honors</h2>
-    
-<div class="row">
-  <div class="column left">
-    <a href="https://illinois.edu/" target="_blank" rel="noopener noreferrer"><img src="{{site.baseurl}}/assets/logos/UIUC.png" alt="UIUC logo" /></a>
-  </div>
-  <div class="column right">
-    <div><strong>Mavis Future Faculty Fellow</strong></div>
-    <div><a href="https://mavis.grainger.illinois.edu/" target="_blank" rel="noopener noreferrer">Class of 2023-2024</a> </div>
-    <div>Champaign, IL</div>
+<div class="cv-row">
+  <div class="cv-when">2020 &ndash; present</div>
+  <div class="cv-what">
+    <strong>Research Assistant</strong>,
+    <a href="https://tandy.cs.illinois.edu/" target="_blank" rel="noopener noreferrer">Warnow Lab</a>,
+    <a href="https://siebelschool.illinois.edu/" target="_blank" rel="noopener noreferrer">Siebel School of Computing and Data Science</a>, UIUC
   </div>
 </div>
-  
-<div class="row">
-  <div class="column left">
-    <a href="https://illinois.edu/" target="_blank" rel="noopener noreferrer"><img src="{{site.baseurl}}/assets/logos/UIUC.png" alt="UIUC logo" /></a>
-  </div>
-  <div class="column right">
-    <div><strong>GAANN Fellowship</strong></div>
-    <div><a href="https://aerospace.illinois.edu/academics/graduate/phd-program/gaann-fellowships" target="_blank" rel="noopener noreferrer">Fall 2021 - Spring 2022</a></div>
-    <div>Champaign, IL</div>
-  </div>
-</div>
-
-
-<div class="row">
-  <div class="column left">
-    <a href="https://www.asu.edu/" target="_blank" rel="noopener noreferrer"><img src="{{site.baseurl}}/assets/logos/ASU.png" alt="ASU logo" /></a>
-  </div>
-  <div class="column right">
-    <div><strong>Engineering Graduate Fellowship</strong></div>
-    <div><a href="https://graduate.asu.edu/current-students/funding-opportunities/awards-and-fellowships/university-graduate-fellowships" target="_blank" rel="noopener noreferrer">Fall 2018 - Spring 2019</a></div>
-    <div>Tempe, AZ</div>
+<div class="cv-row">
+  <div class="cv-when">2020 &ndash; present</div>
+  <div class="cv-what">
+    <strong>Teaching Assistant</strong>, UIUC
+    <ul>
+      <li>CS 582 Machine Learning in Bioinformatics (Fall 2026)</li>
+      <li>CS 581 Algorithms in Genomic Biology (Fall 2021, Spring 2025)</li>
+      <li>CS 128 Introduction to Computer Science II (Fall 2023, Spring 2024, Fall 2024, Spring 2026)</li>
+      <li>CS 125 Introduction to Computer Science (Fall 2020)</li>
+      <li>CS 102 Little Bits to Big Ideas (Spring 2021)</li>
+    </ul>
   </div>
 </div>
-
-<div class="row">
-  <div class="column left">
-    <a href="https://www.asu.edu/" target="_blank" rel="noopener noreferrer"><img src="{{site.baseurl}}/assets/logos/ASU.png" alt="ASU logo" /></a>
+<div class="cv-row">
+  <div class="cv-when">Apr &ndash; May 2021</div>
+  <div class="cv-what">
+    <strong>Curriculum Development Intern</strong>, C3.ai Digital Transformation Institute, UIUC<br>
+    Tested the C3.ai cloud computing platform and gave feedback to instructors developing new AI and machine learning courses.
   </div>
-  <div class="column right">
-    <div><strong>KEEN Research Grant</strong></div>
-    <div><a href="https://entrepreneurship.engineering.asu.edu/asu-keen/" target="_blank" rel="noopener noreferrer">Spring 2019</a></div>
-    <div>Tempe, AZ</div>
+</div>
+<div class="cv-row">
+  <div class="cv-when">2016 &ndash; 2020</div>
+  <div class="cv-what">
+    <strong>Programmer Analyst</strong>, Innovative Software Solutions, Inc., Maple Shade, NJ<br>
+    Built and maintained employer auditing, year-end tax reporting (&gt;100K 1099s and W-2s), and annuity and loan processing software.
   </div>
 </div>
 
+<hr>
+<h2>Awards and Fellowships</h2>
 
+<div class="cv-row"><div class="cv-when">2025</div><div class="cv-what">Debra and Ira Cohen Graduate Fellowship in Computer Science</div></div>
+<div class="cv-row"><div class="cv-when">2025</div><div class="cv-what">University Block Grant Fellowship</div></div>
+<div class="cv-row"><div class="cv-when">2022 &ndash; 2026</div><div class="cv-what">SURGE Fellowship</div></div>
+<div class="cv-row"><div class="cv-when">2022 &ndash; 2023</div><div class="cv-what">Wing Kai Cheng Fellowship</div></div>
+<div class="cv-row"><div class="cv-when">2022</div><div class="cv-what">Siebel Scholar, Class of 2022</div></div>
+<div class="cv-row"><div class="cv-when">2022</div><div class="cv-what">NSF Graduate Research Fellowship Program, Honorable Mention</div></div>
 
+<hr>
+<h2>Publications</h2>
+<p>
+  Ten journal and peer-reviewed conference papers and one book chapter, on phylogenetic placement,
+  microbiome analysis, and community detection. See the <a href="{{ site.baseurl }}/Publications/">Publications</a> page.
+</p>
 
+<hr>
+<h2>Talks</h2>
 
+<div class="cv-row">
+  <div class="cv-when">Oct 2025</div>
+  <div class="cv-what"><em>TIPP-SD: A New Method for Species Detection in Microbiomes</em><br>ACM Conference on Bioinformatics, Computational Biology, and Health Informatics (ACM-BCB)</div>
+</div>
+<div class="cv-row">
+  <div class="cv-when">Aug 2025</div>
+  <div class="cv-what"><em>BSCAMPP and SCAMPP Overview and Software Demo</em><br>IMSI workshop: Contemporary Challenges in Large Scale Sequence Alignments and Phylogenies</div>
+</div>
+<div class="cv-row">
+  <div class="cv-when">Sep 2023</div>
+  <div class="cv-what"><em>BATCH-SCAMPP: Scaling Phylogenetic Placement Methods to Place Many Sequences</em><br>Workshop on Algorithms in Bioinformatics (WABI)</div>
+</div>
+<div class="cv-row">
+  <div class="cv-when">Nov 2021</div>
+  <div class="cv-what"><em>Scalable and Accurate Phylogenetic Placement Using pplacer-XR</em><br>International Conference on Algorithms for Computational Biology (AlCoB)</div>
+</div>
 
- -->
+<hr>
+<h2>Service and Leadership</h2>
 
+<div class="cv-row"><div class="cv-when">2026</div><div class="cv-what">Co-organizer, mini-conference for UIUC bioinformatics and computational biology students and faculty</div></div>
+<div class="cv-row"><div class="cv-when">2023</div><div class="cv-what">Undergraduate research supervisor, UIUC</div></div>
+<div class="cv-row"><div class="cv-when">2023</div><div class="cv-what">Sub-reviewer, RECOMB</div></div>
+
+<hr>
+<h2>Technical Skills</h2>
+
+<div class="cv-row"><div class="cv-when">Languages</div><div class="cv-what">Python, C/C++, Java, MATLAB, Bash, COBOL</div></div>
+<div class="cv-row"><div class="cv-when">Libraries</div><div class="cv-what">OpenMP, MPI, PyTorch, DendroPy, TreeSwift, NetworKit, igraph, GoTree</div></div>
+<div class="cv-row"><div class="cv-when">Tools</div><div class="cv-what">Linux, Git, VS Code, Neovim</div></div>
+
+<!-- Code to add a button return to top -->
+<button onclick="topFunction()" id="topBtn" title="Go to top">Top</button>
+<script src="{{ site.baseurl }}/assets/js/top_button.js" ></script>
 
 </body>

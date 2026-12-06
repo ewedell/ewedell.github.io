@@ -6,6 +6,7 @@
 
   <!-- Basic meta elements -->
   <meta charset="utf-8" />
+  <meta name="description" content="{{ site.description }}" />
 
   <!-- Enable responsiveness on mobile devices -->
   <meta name="viewport" content="width=device-width,initial-scale=1.0,shrink-to-fit=no" />
@@ -30,23 +31,21 @@
   <!-- Open Graph metadata -->
   <meta property="og:title" content="{{ page.title }}" />
   <meta property="og:url" content="{{ resource_url }}" />
-  <meta property="og:image" content="{{ directory_url }}/assets/open-graph-logo.png" />
-  <meta property="og:image:width" content="200" />
-  <meta property="og:image:height" content="200" />
-  <meta property="fb:admins" content="elotroalex" />
-  <meta property="fb:app_id" content="589495744558280" />
+  <meta property="og:image" content="{{ directory_url }}/assets/pictures/eleanor_wedell_photo.jpg" />
+  <meta property="og:image:width" content="1080" />
+  <meta property="og:image:height" content="720" />
+  <meta property="og:site_name" content="{{ site.title }}" />
 
   <meta property="og:description" content="{{ site.description }}">
   <meta property="og:type" content="website" />
 
   <!-- CSS link -->
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/style.css" />
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/pages_style.css" />
+  <!-- ?v= changes on every build so browsers never use an outdated stylesheet -->
+  {% capture build_version %}{{ site.time | date: "%s" }}{% endcapture %}
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/style.css?v={{ build_version }}" />
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/pages_style.css?v={{ build_version }}" />
   
   
   <!-- Icons -->
   <link rel="shortcut icon" href="{{ site.baseurl }}/assets/logos/TS.ico" />
-  
-  <!-- RSS -->
-  <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ directory_url }}/atom.xml" />
 </head>

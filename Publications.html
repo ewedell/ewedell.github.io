@@ -36,6 +36,16 @@ title: Publications
 	table, tr, td {
 		border: none;
 	}
+	/* Same-size thumbnail box for every paper; the figure is scaled to fit inside */
+	.column.left img {
+		width: 300px;
+		height: 190px;
+		object-fit: contain;
+		object-position: center;
+	}
+	@media (max-width: 600px) {
+		.column.left img { width: 100%; max-width: 360px; height: 220px; }
+	}
   </style>
   <script>
     function toggleDisplay(id) {
@@ -48,7 +58,7 @@ title: Publications
     }
   </script>
   
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/academicons.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   
@@ -63,6 +73,7 @@ title: Publications
 <ul style="margin-top:1cm;">
 	<li> <a style="color:#454545; text-decoration:none;" href="#Journal">Journal Papers</a> </li>
 	<li> <a style="color:#454545; text-decoration:none;" href="#Peer">Peer-Reviewed Conference Papers</a> </li>
+	<li> <a style="color:#454545; text-decoration:none;" href="#Chapters">Book Chapters</a> </li>
 	<li> <a style="color:#454545; text-decoration:none;" href="#Masters Thesis">Masters Thesis</a> </li>
 </ul>
 
@@ -87,11 +98,11 @@ title: Publications
 	</a>
 	
 	<table id="citations_table" style="margin-top: 5mm;">
-	  <tr> <td>Citations: </td> <td></td> </tr>
-	  <tr> <td>h-index: </td> <td></td> </tr>
-	  <tr> <td>i10-index: </td> <td></td> </tr>
+	  <tr> <td>Citations: </td> <td>{{ site.data.scholar.citations }}</td> </tr>
+	  <tr> <td>h-index: </td> <td>{{ site.data.scholar.h_index }}</td> </tr>
+	  <tr> <td>i10-index: </td> <td>{{ site.data.scholar.i10_index }}</td> </tr>
 	</table>
-	<div id="last_update" style="font-size: 12px;"></div>	
+	<div id="last_update" style="font-size: 12px;">Last updated: {{ site.data.scholar.updated | date: "%B %-d, %Y" }}</div>	
   </div>
   <div class="column" width="20%" style="margin-right:2cm;"></div>
   <div class="column" width="40%">
@@ -108,89 +119,79 @@ title: Publications
 
 <div class="row">
   <div class="column left">
-    <img src="{{ site.baseurl }}/assets/paper_pics/SCAMPP.gif" alt="pic from paper" height="130" >
+    <img src="{{ site.baseurl }}/assets/paper_pics/TIPP-SD-journal.png" alt="Precision-recall curves for TIPP-SD, Kraken2, Bracken, and Metabuli on the CAMI-II Marine Illumina dataset" title="Adapted from Fig 2 of Shen et al., PLOS Computational Biology 2026 (CC BY 4.0)" width="300" >
   </div>
   <div class="column right">
-	<em>SCAMPP: Scaling Alignment-Based Phylogenetic Placement to Large Trees</em> <br>
-	<strong>Eleanor Wedell</strong>, Yirong Cai, Tandy Warnow <br>
-	<a href="https://ieeexplore.ieee.org/document/9763324" target="_blank" rel="noopener noreferrer">IEEE/ACM Transactions on Computational Biology and Bioinformatics (TCBB)</a>, 2023 <br>
+    <em>TIPP-SD: A New Method for Species Detection in Microbiomes</em><br>
+    Chengze Shen<sup>*</sup>, <strong>Eleanor Wedell</strong><sup>*</sup>, Mihai Pop, Tandy Warnow<br>
+    <small><sup>*</sup> Equal contribution</small><br>
+    <a href="https://doi.org/10.1371/journal.pcbi.1014347" target="_blank" rel="noopener noreferrer">PLOS Computational Biology</a>, 2026 <br>
 	<div class="links">
-		<a class="button-link" onclick="toggleDisplay('SCAMPP-abstract')"><span class="button"><i class="fas fa-list"></i> Abstract</span></a>
-		<a class="button-link" onclick="toggleDisplay('SCAMPP-bibtex')"><span class="button"><i class="fas fa-magnifying-glass"></i> Bibtex</span></a>
-		<a class="button-link" href="{{ site.baseurl }}/assets/PDFs/SCAMPP_Scaling_Alignment-Based_Phylogenetic_Placement_to_Large_Trees.pdf" target="_blank" rel="noopener noreferrer">
-			<span class="button"><i class="fas fa-file-pdf"></i> Pdf</span>
+		<a class="button-link" onclick="toggleDisplay('TIPP-SD-journal-abstract')"><span class="button"><i class="fas fa-list"></i> Abstract</span></a>
+		<a class="button-link" onclick="toggleDisplay('TIPP-SD-journal-bibtex')"><span class="button"><i class="fas fa-magnifying-glass"></i> Bibtex</span></a>
+		<a class="button-link" href="https://doi.org/10.1371/journal.pcbi.1014347" target="_blank" rel="noopener noreferrer">
+			<span class="button"><i class="fas fa-file-lines"></i> Paper</span>
 		</a>
-		<i class="ai ai-google-scholar"></i> Cited by <a href='https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12911586867405934236' id='SCAMPP: scaling alignment-based phylogenetic placement to large trees' target="_blank" rel="noopener noreferrer">19</a>
+		{% include cited_by.html id="" %}
 	</div>
   </div>
 </div>
-<div id="SCAMPP-abstract" class="abstract">
-  Phylogenetic placement, the problem of placing a "query" sequence into a precomputed phylogenetic "backbone" tree, is useful for constructing large trees, performing taxon 
-  identification of newly obtained sequences, and other applications. The most accurate current methods, such as pplacer and EPA-ng, are based on maximum likelihood and require 
-  that the query sequence be provided within a multiple sequence alignment that includes the leaf sequences in the backbone tree. This approach enables high accuracy but also 
-  makes these likelihood-based methods computationally intensive on large backbone trees, and can even lead to them failing when the backbone trees are very large (e.g., having 
-  50,000 or more leaves). We present SCAMPP (SCaling AlignMent-based Phylogenetic Placement), a technique to extend the scalability of these likelihood-based placement methods 
-  to ultra-large backbone trees. We show that pplacer-SCAMPP and EPA-ng-SCAMPP both scale well to ultra-large backbone trees (even up to 200,000 leaves), with accuracy that 
-  improves on APPLES and APPLES-2, two recently developed fast phylogenetic placement methods that scale to ultra-large datasets. EPA-ng-SCAMPP and pplacer-SCAMPP are available 
-  at https://github.com/cjehry04/PLUSplacer.
+<div id="TIPP-SD-journal-abstract" class="abstract">
+  In this study, we present TIPP-SD (i.e., TIPP for Species Detection), a new technique for species detection in a microbiome sample. TIPP-SD uses a substantially modified version of TIPP3, which is a recently developed abundance profiling tool based on maximum likelihood phylogenetic placement into marker gene taxonomies. TIPP-SD depends on a parameter (i.e., &ldquo;threshold&rdquo;) for the required support for species detection, thus allowing us to compute a precision-recall curve as we vary this parameter. In comparing the precision-recall curves for TIPP-SD, TIPP3, Kraken2, Bracken, Metabuli, and Metapresence, we find that TIPP-SD improves on the other methods with respect to accuracy under conditions where there is a highly variable distribution of species abundance or where there is sequencing error. Under other conditions, TIPP-SD is close to the best of these methods. Finally, although TIPP-SD is slower than the other methods, it is still fast enough to be used on large datasets. TIPP-SD is available in github as part of the TIPP3 software package.
 </div>
-<pre class="bibtex" id="SCAMPP-bibtex">
-  @article{wedell2022scampp,
-    title={SCAMPP: scaling alignment-based phylogenetic placement to large trees},
-    author={Wedell, Eleanor and Cai, Yirong and Warnow, Tandy},
-    journal={IEEE/ACM Transactions on Computational Biology and Bioinformatics},
-    volume={20},
-    number={2},
-    pages={1417--1430},
-    year={2022},
-    publisher={IEEE}
-  }  
-  </pre>
-        
+<div id="TIPP-SD-journal-bibtex" class="bibtex">
+<pre><code>{% raw %}
+@article{shen2026tippsd,
+  title={TIPP-SD: A new method for species detection in microbiomes},
+  author={Shen, Chengze and Wedell, Eleanor and Pop, Mihai and Warnow, Tandy},
+  journal={PLOS Computational Biology},
+  volume={22},
+  number={5},
+  pages={e1014347},
+  year={2026},
+  doi={10.1371/journal.pcbi.1014347}
+}
+{% endraw %}</code></pre>
+</div>
 
 
-      
-    <div class="row">
-      <div class="column left">
-        <img src="{{ site.baseurl }}/assets/paper_pics/IKC.png" alt="pic from paper" height="175" >
-      </div>
-      <div class="column right">
-      <em>Center-periphery structure in research communities</em> <br>
-      <strong>Eleanor Wedell</strong>, Minhyuk Park, Dmitriy Korobskiy, Tandy Warnow, George Chacko<br>
-      <a href="https://doi.org/10.1162/qss_a_00184" target="_blank" rel="noopener noreferrer">Quantitative Science Studies</a>, 2022 <br>
-      <div class="links">
-        <a class="button-link" onclick="toggleDisplay('IKC-abstract')"><span class="button"><i class="fas fa-list"></i> Abstract</span></a>
-        <a class="button-link" onclick="toggleDisplay('IKC-bibtex')"><span class="button"><i class="fas fa-magnifying-glass"></i> Bibtex</span></a>
-        <a class="button-link" href="{{ site.baseurl }}/assets/PDFs/Center-periphery_structure_in_research_communities.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="button"><i class="fas fa-file-pdf"></i> Pdf</span>
-        </a>
-        <i class="ai ai-google-scholar"></i> Cited by <a href='https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17886567727414323311' id='Center-periphery structure in research communities' target="_blank" rel="noopener noreferrer">26</a>
-      </div>
-      </div>
-    </div>
-    <div id="IKC-abstract" class="abstract">
-      Clustering and community detection in networks are of broad interest and have been the subject of extensive research that spans several fields. We are interested in 
-      the relatively narrow question of detecting communities of scientific publications that are linked by citations. These publication communities can be used to identify 
-      scientists with shared interests who form communities of researchers. Building on the well-known k-core algorithm, we have developed a modular pipeline to find 
-      publication communities with center-periphery structure. Using a quantitative and qualitative approach, we evaluate community finding results on a citation network 
-      consisting of over 14 million publications relevant to the field of extracellular vesicles. We compare our approach to communities discovered by the widely used 
-      Leiden algorithm for community finding.
-    </div>
-    <pre class="bibtex" id="IKC-bibtex">
-      @article{wedell2022center,
-        title={Center--periphery structure in research communities},
-        author={Wedell, Eleanor and Park, Minhyuk and Korobskiy, Dmitriy and Warnow, Tandy and Chacko, George},
-        journal={Quantitative Science Studies},
-        volume={3},
-        number={1},
-        pages={289--314},
-        year={2022},
-        publisher={MIT Press One Broadway, 12th Floor, Cambridge, Massachusetts 02142, USA~…}
-      }    
-      </pre>
-            
+<div class="row">
+  <div class="column left">
+    <img src="{{ site.baseurl }}/assets/paper_pics/FastEnsemble-journal.png" alt="FastEnsemble accuracy and runtime on networks with more than 3 million nodes" title="Fig 4 from Tabatabaee et al., PLOS Complex Systems 2025 (CC BY 4.0)" width="300" >
+  </div>
+  <div class="column right">
+    <em>FastEnsemble: Scalable Ensemble Clustering on Large Networks</em><br>
+    Yasamin Tabatabaee, <strong>Eleanor Wedell</strong>, Minhyuk Park, Tandy Warnow<br>
+    <a href="https://doi.org/10.1371/journal.pcsy.0000069" target="_blank" rel="noopener noreferrer">PLOS Complex Systems</a>, 2025 <br>
+	<div class="links">
+		<a class="button-link" onclick="toggleDisplay('FastEnsemble-journal-abstract')"><span class="button"><i class="fas fa-list"></i> Abstract</span></a>
+		<a class="button-link" onclick="toggleDisplay('FastEnsemble-journal-bibtex')"><span class="button"><i class="fas fa-magnifying-glass"></i> Bibtex</span></a>
+		<a class="button-link" href="https://doi.org/10.1371/journal.pcsy.0000069" target="_blank" rel="noopener noreferrer">
+			<span class="button"><i class="fas fa-file-lines"></i> Paper</span>
+		</a>
+		{% include cited_by.html id="13349895012077971971" %}
+	</div>
+  </div>
+</div>
+<div id="FastEnsemble-journal-abstract" class="abstract">
+  Many community detection algorithms are inherently stochastic, leading to variations in their output depending on input parameters and random seeds. This variability makes the results of a single run of these algorithms less reliable. Moreover, different clustering algorithms, optimization criteria (e.g., modularity and the Constant Potts model), and resolution values can result in substantially different partitions on the same network. Consensus clustering methods, such as Ensemble Clustering for Graphs (ECG) and FastConsensus, have been proposed to reduce the instability of non-deterministic algorithms and improve their accuracy by combining a set of partitions resulting from multiple runs of a clustering algorithm. In Complex Networks and their Applications 2024, we introduced FastEnsemble, a new consensus clustering method; here we present a more extensive evaluation of this method. Our results on both real-world and synthetic networks show that FastEnsemble produces more accurate clusterings than two other consensus clustering methods, ECG and FastConsensus, for many model conditions. Furthermore, FastEnsemble is fast enough to be used on networks with more than 3 million nodes, and so improves on the speed and scalability of FastConsensus. Finally, we showcase the utility of consensus clustering methods in mitigating the effect of resolution limit and clustering networks that are only partially covered by communities.
+</div>
+<div id="FastEnsemble-journal-bibtex" class="bibtex">
+<pre><code>{% raw %}
+@article{tabatabaee2025fastensemble,
+  title={FastEnsemble: Scalable ensemble clustering on large networks},
+  author={Tabatabaee, Yasamin and Wedell, Eleanor and Park, Minhyuk and Warnow, Tandy},
+  journal={PLOS Complex Systems},
+  volume={2},
+  number={10},
+  pages={e0000069},
+  year={2025},
+  doi={10.1371/journal.pcsy.0000069}
+}
+{% endraw %}</code></pre>
+</div>
 
-      
+
       <div class="row">
         <div class="column left">
           <img src="{{ site.baseurl }}/assets/paper_pics/BSCAMPP.png" alt="pic from paper" width="350" >
@@ -205,14 +206,14 @@ title: Publications
           <a class="button-link" href="{{ site.baseurl }}/assets/PDFs/BSCAMPP.pdf" target="_blank" rel="noopener noreferrer">
             <span class="button"><i class="fas fa-file-pdf"></i> Pdf</span>
           </a>
-          <i class="ai ai-google-scholar"></i> Cited by <a href='https://scholar.google.com/scholar?oi=bibs&hl=en&cites=4505879241081408106&as_sdt=5' id='BSCAMPP: Batch-Scaled Phylogenetic Placement on Large Trees' target="_blank" rel="noopener noreferrer">2</a>
+          {% include cited_by.html id="4505879241081408106" %}
         </div>
         </div>
       </div>
       <div id="BSCAMPP-abstract" class="abstract">
         Phylogenetic placement is the problem of placing sequences into a given phylogenetic tree, called a “backbone tree”. EPA-ng and pplacer are the two most accurate phylogenetic placement methods, but both can fail to complete when the backbone tree is very large. Our recently designed SCAMPP framework has been shown to scale both pplacer and EPA-ng to larger backbone trees of up to 180,000 sequences by building a small placement subtree for each query sequence and then using the phylogenetic placement method to place that query sequence into that subtree. However, the technique in SCAMPP produces many placement subtrees (potentially a different one for each query sequence), making it computationally expensive when placing many query sequences. Here we present BSCAMPP (Batch-SCAMPP), a new technique that overcomes this barrier by using the query sequences to select a much smaller number of placement subtrees. We show that BSCAMPP used with EPA-ng is much faster than SCAMPP used with EPA-ng, and scales to ultra-large backbone trees. We also show that BSCAMPP used with pplacer is much faster than SCAMPP used with pplacer, and somewhat more accurate but slower than BSCAMPP used with EPA-ng. BATCH-SCAMPP is freely available at https://github.com/ewedell/BSCAMPP.
       </div>
-      <pre class="bibtex" id="BSCAMPP-bibtex">
+      <pre class="bibtex" id="BSCAMPP-bibtex">{% raw %}
       @ARTICLE{10969524,
         author={Wedell, Eleanor and Shen, Chengze and Warnow, Tandy},
         journal={IEEE Transactions on Computational Biology and Bioinformatics}, 
@@ -223,8 +224,10 @@ title: Publications
         pages={1593-1605},
         keywords={Phylogeny;Vegetation;Accuracy;Scalability;Runtime;Testing;Sequential analysis;Memory management;Maximum likelihood estimation;Training;Phylogenetic placement;EPA-ng;microbiome analysis;taxonomic identification;abundance profiling;pplacer},
         doi={10.1109/TCBBIO.2025.3562281}}   
-        </pre>
+        {% endraw %}</pre>
                     
+
+
         <div class="row">
           <div class="column left">
             <img src="{{ site.baseurl }}/assets/paper_pics/TIPP3.png" alt="pic from paper" width="350" >
@@ -239,17 +242,14 @@ title: Publications
             <a class="button-link" href="{{ site.baseurl }}/assets/PDFs/TIPP3.pdf" target="_blank" rel="noopener noreferrer">
               <span class="button"><i class="fas fa-file-pdf"></i> Pdf</span>
             </a>
-            <!--a class="button-link" href="https://github.com/Jean-BaptisteBouvier/Quantitative-Resilience" target="_blank" rel="noopener noreferrer">
-              <span class="button"><i class="fab fa-github"></i> Code</span>
-            </a-->
-            <i class="ai ai-google-scholar"></i> Cited by <a href='https://scholar.google.com/scholar?oi=bibs&hl=en&cites=3308394324546610284&as_sdt=5' id='TIPP3 and TIPP3-fast: Improved Abundance Profiling in Metagenomics' target="_blank" rel="noopener noreferrer">2</a>
+            {% include cited_by.html id="3308394324546610284" %}
           </div>
           </div>
         </div>
         <div id="TIPP3-abstract" class="abstract">
           We present TIPP3 and TIPP3-fast, new tools for abundance profiling in metagenomic datasets. Like its predecessor, TIPP2, the TIPP3 pipeline uses a maximum likelihood approach to place reads into labeled taxonomies using marker genes, but it achieves superior accuracy to TIPP2 by enabling the use of much larger taxonomies through improved algorithmic techniques. We show that TIPP3 is generally more accurate than leading methods for abundance profiling in two important contexts: when reads come from genomes not already in a public database (i.e., novel genomes) and when reads contain sequencing errors. We also show that TIPP3-fast has slightly lower accuracy than TIPP3, but is also generally more accurate than other leading methods and uses a small fraction of TIPP3’s runtime. Additionally, we highlight the potential benefits of restricting abundance profiling methods to those reads that map to marker genes (i.e., using a filtered marker-gene based analysis), which we show typically improves accuracy. TIPP3 is freely available at https://github.com/c5shen/TIPP3.
         </div>
-        <pre class="bibtex" id="TIPP3-bibtex">
+        <pre class="bibtex" id="TIPP3-bibtex">{% raw %}
           @article{10.1371/journal.pcbi.1012593,
               doi = {10.1371/journal.pcbi.1012593},
               author = {Shen, Chengze AND Wedell, Eleanor AND Pop, Mihai AND Warnow, Tandy},
@@ -263,10 +263,101 @@ title: Publications
               pages = {1-21},
               number = {4},
           }                
-          </pre>
+          {% endraw %}</pre>
                       
   
   
+
+
+<div class="row">
+  <div class="column left">
+    <img src="{{ site.baseurl }}/assets/paper_pics/SCAMPP.gif" alt="pic from paper" height="130" >
+  </div>
+  <div class="column right">
+	<em>SCAMPP: Scaling Alignment-Based Phylogenetic Placement to Large Trees</em> <br>
+	<strong>Eleanor Wedell</strong>, Yirong Cai, Tandy Warnow <br>
+	<a href="https://ieeexplore.ieee.org/document/9763324" target="_blank" rel="noopener noreferrer">IEEE/ACM Transactions on Computational Biology and Bioinformatics (TCBB)</a>, 2023 <br>
+	<div class="links">
+		<a class="button-link" onclick="toggleDisplay('SCAMPP-abstract')"><span class="button"><i class="fas fa-list"></i> Abstract</span></a>
+		<a class="button-link" onclick="toggleDisplay('SCAMPP-bibtex')"><span class="button"><i class="fas fa-magnifying-glass"></i> Bibtex</span></a>
+		<a class="button-link" href="{{ site.baseurl }}/assets/PDFs/SCAMPP_Scaling_Alignment-Based_Phylogenetic_Placement_to_Large_Trees.pdf" target="_blank" rel="noopener noreferrer">
+			<span class="button"><i class="fas fa-file-pdf"></i> Pdf</span>
+		</a>
+		{% include cited_by.html id="12911586867405934236" %}
+	</div>
+  </div>
+</div>
+<div id="SCAMPP-abstract" class="abstract">
+  Phylogenetic placement, the problem of placing a "query" sequence into a precomputed phylogenetic "backbone" tree, is useful for constructing large trees, performing taxon 
+  identification of newly obtained sequences, and other applications. The most accurate current methods, such as pplacer and EPA-ng, are based on maximum likelihood and require 
+  that the query sequence be provided within a multiple sequence alignment that includes the leaf sequences in the backbone tree. This approach enables high accuracy but also 
+  makes these likelihood-based methods computationally intensive on large backbone trees, and can even lead to them failing when the backbone trees are very large (e.g., having 
+  50,000 or more leaves). We present SCAMPP (SCaling AlignMent-based Phylogenetic Placement), a technique to extend the scalability of these likelihood-based placement methods 
+  to ultra-large backbone trees. We show that pplacer-SCAMPP and EPA-ng-SCAMPP both scale well to ultra-large backbone trees (even up to 200,000 leaves), with accuracy that 
+  improves on APPLES and APPLES-2, two recently developed fast phylogenetic placement methods that scale to ultra-large datasets. EPA-ng-SCAMPP and pplacer-SCAMPP are available 
+  at https://github.com/cjehry04/PLUSplacer.
+</div>
+<pre class="bibtex" id="SCAMPP-bibtex">{% raw %}
+  @article{wedell2022scampp,
+    title={SCAMPP: scaling alignment-based phylogenetic placement to large trees},
+    author={Wedell, Eleanor and Cai, Yirong and Warnow, Tandy},
+    journal={IEEE/ACM Transactions on Computational Biology and Bioinformatics},
+    volume={20},
+    number={2},
+    pages={1417--1430},
+    year={2022},
+    publisher={IEEE}
+  }  
+  {% endraw %}</pre>
+        
+
+
+      
+
+
+    <div class="row">
+      <div class="column left">
+        <img src="{{ site.baseurl }}/assets/paper_pics/IKC.png" alt="pic from paper" height="175" >
+      </div>
+      <div class="column right">
+      <em>Center-periphery structure in research communities</em> <br>
+      <strong>Eleanor Wedell</strong>, Minhyuk Park, Dmitriy Korobskiy, Tandy Warnow, George Chacko<br>
+      <a href="https://doi.org/10.1162/qss_a_00184" target="_blank" rel="noopener noreferrer">Quantitative Science Studies</a>, 2022 <br>
+      <div class="links">
+        <a class="button-link" onclick="toggleDisplay('IKC-abstract')"><span class="button"><i class="fas fa-list"></i> Abstract</span></a>
+        <a class="button-link" onclick="toggleDisplay('IKC-bibtex')"><span class="button"><i class="fas fa-magnifying-glass"></i> Bibtex</span></a>
+        <a class="button-link" href="{{ site.baseurl }}/assets/PDFs/Center-periphery_structure_in_research_communities.pdf" target="_blank" rel="noopener noreferrer">
+          <span class="button"><i class="fas fa-file-pdf"></i> Pdf</span>
+        </a>
+        {% include cited_by.html id="17886567727414323311" %}
+      </div>
+      </div>
+    </div>
+    <div id="IKC-abstract" class="abstract">
+      Clustering and community detection in networks are of broad interest and have been the subject of extensive research that spans several fields. We are interested in 
+      the relatively narrow question of detecting communities of scientific publications that are linked by citations. These publication communities can be used to identify 
+      scientists with shared interests who form communities of researchers. Building on the well-known k-core algorithm, we have developed a modular pipeline to find 
+      publication communities with center-periphery structure. Using a quantitative and qualitative approach, we evaluate community finding results on a citation network 
+      consisting of over 14 million publications relevant to the field of extracellular vesicles. We compare our approach to communities discovered by the widely used 
+      Leiden algorithm for community finding.
+    </div>
+    <pre class="bibtex" id="IKC-bibtex">{% raw %}
+      @article{wedell2022center,
+        title={Center--periphery structure in research communities},
+        author={Wedell, Eleanor and Park, Minhyuk and Korobskiy, Dmitriy and Warnow, Tandy and Chacko, George},
+        journal={Quantitative Science Studies},
+        volume={3},
+        number={1},
+        pages={289--314},
+        year={2022},
+        publisher={MIT Press One Broadway, 12th Floor, Cambridge, Massachusetts 02142, USA~…}
+      }    
+      {% endraw %}</pre>
+            
+
+      
+
+
 <hr style="margin-top:1cm;">
 <h2 id="Peer">Peer-Reviewed Conference Papers</h2>
 
@@ -274,42 +365,91 @@ title: Publications
 
 <div class="row">
   <div class="column left">
-    <img src="{{ site.baseurl }}/assets/paper_pics/pplacer-XR.webp" alt="pic from paper" width="300" >
+    <img src="{{ site.baseurl }}/assets/paper_pics/TIPP-SD.jpg" alt="pic from paper" width="300" >
   </div>
   <div class="column right">
-    <em>Scalable and Accurate Phylogenetic Placement Using pplacer-XR</em><br>
-    <strong>Eleanor Wedell</strong>, Yirong Cai, Tandy Warnow<br>
-    <a href="https://link.springer.com/chapter/10.1007/978-3-030-74432-8_7" target="_blank" rel="noopener noreferrer"-->Algorithms for Computational Biology (AlCoB)</a>, 2021 <br>
+    <em>TIPP-SD: A New Method for Species Detection in Microbiomes</em><br>
+    <em>(Abstract)</em><br>
+    Chengze Shen, <strong>Eleanor Wedell</strong>, Mihai Pop, Tandy Warnow<br>
+    <a href="https://doi.org/10.1101/2025.08.27.672749" target="_blank" rel="noopener noreferrer">ACM-BCB</a>, 2025 <br>
 	<div class="links">
-		<a class="button-link" onclick="toggleDisplay('pplacer-XR-abstract')"><span class="button"><i class="fas fa-list"></i> Abstract</span></a>
-		<a class="button-link" onclick="toggleDisplay('pplacer-XR-bibtex')"><span class="button"><i class="fas fa-magnifying-glass"></i> Bibtex</span></a>
-		<a class="button-link" href="{{ site.baseurl }}/assets/PDFs/pplacer-XR.pdf" target="_blank" rel="noopener noreferrer">
+		<a class="button-link" onclick="toggleDisplay('TIPP-SD-abstract')"><span class="button"><i class="fas fa-list"></i> Abstract</span></a>
+		<a class="button-link" onclick="toggleDisplay('TIPP-SD-bibtex')"><span class="button"><i class="fas fa-magnifying-glass"></i> Bibtex</span></a>
+		<a class="button-link" href="{{ site.baseurl }}/assets/PDFs/TIPP-SD.pdf" target="_blank" rel="noopener noreferrer">
 			<span class="button"><i class="fas fa-file-pdf"></i> Pdf</span>
 		</a>
-		<i class="ai ai-google-scholar"></i> Cited by <a href='https://scholar.google.com/scholar?cites=11462105373143681199&as_sdt=400005&sciodt=0,14&hl=en' id='Scalable and Accurate Phylogenetic Placement Using pplacer-XR' target="_blank" rel="noopener noreferrer">12</a>
+		{% include cited_by.html id="" %}
 	</div>
   </div>
 </div>
-<div id="pplacer-XR-abstract" class="abstract">
-  Phylogenetic placement, the problem of placing a sequence into a precomputed phylogenetic “backbone” tree, is 
-  useful for constructing large trees, performing taxon identification of newly obtained sequences, and other 
-  applications. The most accurate current method, pplacer, performs the placement using maximum likelihood but 
-  fails frequently on backbone trees with 5000 sequences. We show a simple technique, pplacer-XR (pplacer-eXtra 
-  Range), that extends pplacer to large datasets. We show, using challenging large datasets, that pplacer-XR 
-  provides the accuracy of pplacer and the scalability to ultra-large datasets of a leading fast phylogenetic 
-  placmement method, APPLES. pplacer-XR is available in open source form on github.
+<div id="TIPP-SD-abstract" class="abstract">
+  In this study, we present TIPP-SD (i.e., TIPP for Species Detection), a new technique for species detection in a microbiome sample. TIPP-SD uses a modified version of TIPP3, which is a recently developed abundance profiling tool based on maximum likelihood phylogenetic placement into marker gene taxonomies. TIPP-SD depends on a parameter (i.e., threshold) for the required support for species detection, thus allowing us to compute a precision-recall curve as we vary this parameter. In comparing the precision-recall curves for TIPP-SD, TIPP3, Kraken2, Bracken, and Metapresence, we find that TIPP-SD improves on the other methods with respect to accuracy under conditions where some species occur in low abundance, or where there is sequencing error. Under easier conditions, TIPP-SD is close to the best of these methods. Finally, although TIPP-SD is slower than Kraken2 and Bracken, it is still fast enough to be used on large datasets.
 </div>
-<div id="pplacer-XR-bibtex" class="bibtex">
-<pre><code>
-  @inproceedings{wedell2021scalable,
-    title={Scalable and accurate phylogenetic placement using pplacer-XR},
-    author={Wedell, Eleanor and Cai, Yirong and Warnow, Tandy},
-    booktitle={International Conference on Algorithms for Computational Biology},
-    pages={94--105},
-    year={2021},
-    organization={Springer}
-  }  
-</code></pre>
+<div id="TIPP-SD-bibtex" class="bibtex">
+<pre><code>{% raw %}
+@article {Shen2025.08.27.672749,
+	author = {Shen, Chengze and Wedell, Eleanor and Pop, Mihai and Warnow, Tandy},
+	title = {TIPP-SD: A New Method for Species Detection in Microbiomes},
+	elocation-id = {2025.08.27.672749},
+	year = {2025},
+	doi = {10.1101/2025.08.27.672749},
+	publisher = {Cold Spring Harbor Laboratory},
+	URL = {https://www.biorxiv.org/content/early/2025/09/01/2025.08.27.672749},
+	eprint = {https://www.biorxiv.org/content/early/2025/09/01/2025.08.27.672749.full.pdf},
+	journal = {bioRxiv}
+}
+{% endraw %}</code></pre>
+</div>
+
+
+<div class="row">
+  <div class="column left">
+    <img src="{{ site.baseurl }}/assets/paper_pics/FastEnsemble.webp" alt="pic from paper" width="300" >
+  </div>
+  <div class="column right">
+    <em>FastEnsemble: A New Scalable Ensemble Clustering Method</em><br>
+    Yasamin Tabatabaee, <strong>Eleanor Wedell</strong>, Minhyuk Park, Tandy Warnow<br>
+    <a href="https://link.springer.com/chapter/10.1007/978-3-031-82435-7_5" target="_blank" rel="noopener noreferrer">Complex Networks and their Applications (CNA)</a>, 2024 <br>
+	<div class="links">
+		<a class="button-link" onclick="toggleDisplay('FastEnsemble-abstract')"><span class="button"><i class="fas fa-list"></i> Abstract</span></a>
+		<a class="button-link" onclick="toggleDisplay('FastEnsemble-bibtex')"><span class="button"><i class="fas fa-magnifying-glass"></i> Bibtex</span></a>
+		<a class="button-link" href="{{ site.baseurl }}/assets/PDFs/FastEnsemble.pdf" target="_blank" rel="noopener noreferrer">
+			<span class="button"><i class="fas fa-file-pdf"></i> Pdf</span>
+		</a>
+		{% include cited_by.html id="16746091696469187698" %}
+	</div>
+  </div>
+</div>
+<div id="FastEnsemble-abstract" class="abstract">
+  Many community detection algorithms are stochastic in nature, and their output can vary based on different input 
+  parameters and random seeds. Consensus clustering methods, such as FastConsensus and ECG, combine clusterings 
+  from multiple runs of the same clustering algorithm, in order to improve stability and accuracy. In this study 
+  we present a new consensus clustering method, FastEnsemble, and show that it provides advantages over both 
+  FastConsensus and ECG. Furthermore, FastEnsemble is designed for use with any clustering method, and we show 
+  results using \ourmethod with Leiden optimizing modularity or the Constant Potts model. FastEnsemble is 
+  available in Github at https://github.com/ytabatabaee/fast-ensemble.
+</div>
+<div id="FastEnsemble-bibtex" class="bibtex">
+<pre><code>{% raw %}
+@InProceedings{10.1007/978-3-031-82435-7_5,
+author="Tabatabaee, Yasamin
+and Wedell, Eleanor
+and Park, Minhyuk
+and Warnow, Tandy",
+editor="Cherifi, Hocine
+and Donduran, Murat
+and Rocha, Luis M.
+and Cherifi, Chantal
+and Varol, Onur",
+title="FastEnsemble: A New Scalable Ensemble Clustering Method",
+booktitle="Complex Networks {\&} Their Applications XIII",
+year="2025",
+publisher="Springer Nature Switzerland",
+address="Cham",
+pages="57--70",
+isbn="978-3-031-82435-7"
+}
+{% endraw %}</code></pre>
 </div>
 
 
@@ -320,14 +460,14 @@ title: Publications
   <div class="column right">
     <em>BATCH-SCAMPP: Scaling phylogenetic placement methods to place many sequences (Abstract)</em><br>
     <strong>Eleanor Wedell</strong>, Chengze Shen, Tandy Warnow<br>
-    <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.WABI.2023.3" target="_blank" rel="noopener noreferrer"-->In 23rd International Workshop on Algorithms in Bioinformatics (WABI)</a>, 2023 <br>
+    <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.WABI.2023.3" target="_blank" rel="noopener noreferrer">In 23rd International Workshop on Algorithms in Bioinformatics (WABI)</a>, 2023 <br>
 	<div class="links">
 		<a class="button-link" onclick="toggleDisplay('WABI-abstract')"><span class="button"><i class="fas fa-list"></i> Abstract</span></a>
 		<a class="button-link" onclick="toggleDisplay('WABI-bibtex')"><span class="button"><i class="fas fa-magnifying-glass"></i> Bibtex</span></a>
 		<a class="button-link" href="{{ site.baseurl }}/assets/PDFs/WABI.pdf" target="_blank" rel="noopener noreferrer">
 			<span class="button"><i class="fas fa-file-pdf"></i> Pdf</span>
 		</a>
-		<i class="ai ai-google-scholar"></i> Cited by <a href='' id='WABI' target="_blank" rel="noopener noreferrer">0</a>
+		{% include cited_by.html id="6439494667752595507" %}
 	</div>
   </div>
 </div>
@@ -371,7 +511,7 @@ title: Publications
   and Warnow, 2023] simulated dataset. 
 </div>
 <div id="WABI-bibtex" class="bibtex">
-<pre><code>
+<pre><code>{% raw %}
   @InProceedings{wedell_et_al:LIPIcs.WABI.2023.3,
     author =	{Wedell, Eleanor and Shen, Chengze and Warnow, Tandy},
     title =	{{BATCH-SCAMPP: Scaling Phylogenetic Placement Methods to Place Many Sequences}},
@@ -390,99 +530,92 @@ title: Publications
     doi =		{10.4230/LIPIcs.WABI.2023.3},
     annote =	{Keywords: Phylogenetic Placement, EPA-ng, Phylogenetics}
   }
-</code></pre>
+{% endraw %}</code></pre>
 </div>
 
 
 <div class="row">
   <div class="column left">
-    <img src="{{ site.baseurl }}/assets/paper_pics/FastEnsemble.webp" alt="pic from paper" width="300" >
+    <img src="{{ site.baseurl }}/assets/paper_pics/pplacer-XR.webp" alt="pic from paper" width="300" >
   </div>
   <div class="column right">
-    <em>FastEnsemble: A New Scalable Ensemble Clustering Method</em><br>
-    Yasamin Tabatabaee, <strong>Eleanor Wedell</strong>, Minhyuk Park, Tandy Warnow<br>
-    <a href="https://link.springer.com/chapter/10.1007/978-3-031-82435-7_5" target="_blank" rel="noopener noreferrer"-->Complex Networks and their Applications (CNA)</a>, 2024 <br>
+    <em>Scalable and Accurate Phylogenetic Placement Using pplacer-XR</em><br>
+    <strong>Eleanor Wedell</strong>, Yirong Cai, Tandy Warnow<br>
+    <a href="https://link.springer.com/chapter/10.1007/978-3-030-74432-8_7" target="_blank" rel="noopener noreferrer">Algorithms for Computational Biology (AlCoB)</a>, 2021 <br>
 	<div class="links">
-		<a class="button-link" onclick="toggleDisplay('FastEnsemble-abstract')"><span class="button"><i class="fas fa-list"></i> Abstract</span></a>
-		<a class="button-link" onclick="toggleDisplay('FastEnsemble-bibtex')"><span class="button"><i class="fas fa-magnifying-glass"></i> Bibtex</span></a>
-		<a class="button-link" href="{{ site.baseurl }}/assets/PDFs/FastEnsemble.pdf" target="_blank" rel="noopener noreferrer">
+		<a class="button-link" onclick="toggleDisplay('pplacer-XR-abstract')"><span class="button"><i class="fas fa-list"></i> Abstract</span></a>
+		<a class="button-link" onclick="toggleDisplay('pplacer-XR-bibtex')"><span class="button"><i class="fas fa-magnifying-glass"></i> Bibtex</span></a>
+		<a class="button-link" href="{{ site.baseurl }}/assets/PDFs/pplacer-XR.pdf" target="_blank" rel="noopener noreferrer">
 			<span class="button"><i class="fas fa-file-pdf"></i> Pdf</span>
 		</a>
-		<i class="ai ai-google-scholar"></i> Cited by <a href='' id='FastEnsemble: A New Scalable Ensemble Clustering Method' target="_blank" rel="noopener noreferrer">0</a>
+		{% include cited_by.html id="11462105373143681199" %}
 	</div>
   </div>
 </div>
-<div id="FastEnsemble-abstract" class="abstract">
-  Many community detection algorithms are stochastic in nature, and their output can vary based on different input 
-  parameters and random seeds. Consensus clustering methods, such as FastConsensus and ECG, combine clusterings 
-  from multiple runs of the same clustering algorithm, in order to improve stability and accuracy. In this study 
-  we present a new consensus clustering method, FastEnsemble, and show that it provides advantages over both 
-  FastConsensus and ECG. Furthermore, FastEnsemble is designed for use with any clustering method, and we show 
-  results using \ourmethod with Leiden optimizing modularity or the Constant Potts model. FastEnsemble is 
-  available in Github at https://github.com/ytabatabaee/fast-ensemble.
+<div id="pplacer-XR-abstract" class="abstract">
+  Phylogenetic placement, the problem of placing a sequence into a precomputed phylogenetic “backbone” tree, is 
+  useful for constructing large trees, performing taxon identification of newly obtained sequences, and other 
+  applications. The most accurate current method, pplacer, performs the placement using maximum likelihood but 
+  fails frequently on backbone trees with 5000 sequences. We show a simple technique, pplacer-XR (pplacer-eXtra 
+  Range), that extends pplacer to large datasets. We show, using challenging large datasets, that pplacer-XR 
+  provides the accuracy of pplacer and the scalability to ultra-large datasets of a leading fast phylogenetic 
+  placmement method, APPLES. pplacer-XR is available in open source form on github.
 </div>
-<div id="FastEnsemble-bibtex" class="bibtex">
-<pre><code>
-@InProceedings{10.1007/978-3-031-82435-7_5,
-author="Tabatabaee, Yasamin
-and Wedell, Eleanor
-and Park, Minhyuk
-and Warnow, Tandy",
-editor="Cherifi, Hocine
-and Donduran, Murat
-and Rocha, Luis M.
-and Cherifi, Chantal
-and Varol, Onur",
-title="FastEnsemble: A New Scalable Ensemble Clustering Method",
-booktitle="Complex Networks {\&} Their Applications XIII",
-year="2025",
-publisher="Springer Nature Switzerland",
-address="Cham",
-pages="57--70",
-isbn="978-3-031-82435-7"
-}
-</code></pre>
+<div id="pplacer-XR-bibtex" class="bibtex">
+<pre><code>{% raw %}
+  @inproceedings{wedell2021scalable,
+    title={Scalable and accurate phylogenetic placement using pplacer-XR},
+    author={Wedell, Eleanor and Cai, Yirong and Warnow, Tandy},
+    booktitle={International Conference on Algorithms for Computational Biology},
+    pages={94--105},
+    year={2021},
+    organization={Springer}
+  }  
+{% endraw %}</code></pre>
 </div>
+
+
+<hr style="margin-top:1cm;">
+<h2 id="Chapters">Book Chapters</h2>
 
 
 <div class="row">
   <div class="column left">
-    <img src="{{ site.baseurl }}/assets/paper_pics/TIPP-SD.jpg" alt="pic from paper" width="300" >
+    <img src="{{ site.baseurl }}/assets/paper_pics/Chapter-SCAMPP-BSCAMPP.png" alt="Average delta error versus runtime for SCAMPP, BSCAMPP, pplacer, UShER, and APPLES on a 50,000-leaf tree; dot size shows memory usage" title="Fig 3 from the chapter: dot size shows memory usage" width="300" >
   </div>
   <div class="column right">
-    <em>TIPP-SD: A New Method for Species Detection in Microbiomes</em><br>
-    <em>(Abstract)</em><br>
-    Chengze Shen, <strong>Eleanor Wedell</strong>, Mihai Pip, Tandy Warnow<br>
-    <a href="https://arxiv.org/abs/2409.02077" target="_blank" rel="noopener noreferrer"-->ACM-BCB</a>, 2025 <br>
+    <em>Phylogenetic Placement Using SCAMPP and Batch-SCAMPP</em><br>
+    <strong>Eleanor Wedell</strong>, Chengze Shen, Tandy Warnow<br>
+    <a href="https://doi.org/10.1007/978-1-0716-4836-0_3" target="_blank" rel="noopener noreferrer">Evolutionary Genomics: Methods and Protocols (Methods in Molecular Biology, vol. 2981), Springer</a>, 2026 <br>
 	<div class="links">
-		<a class="button-link" onclick="toggleDisplay('TIPP-SD-abstract')"><span class="button"><i class="fas fa-list"></i> Abstract</span></a>
-		<a class="button-link" onclick="toggleDisplay('TIPP-SD-bibtex')"><span class="button"><i class="fas fa-magnifying-glass"></i> Bibtex</span></a>
-		<a class="button-link" href="{{ site.baseurl }}/assets/PDFs/TIPP-SD.pdf" target="_blank" rel="noopener noreferrer">
-			<span class="button"><i class="fas fa-file-pdf"></i> Pdf</span>
+		<a class="button-link" onclick="toggleDisplay('Chapter-abstract')"><span class="button"><i class="fas fa-list"></i> Abstract</span></a>
+		<a class="button-link" onclick="toggleDisplay('Chapter-bibtex')"><span class="button"><i class="fas fa-magnifying-glass"></i> Bibtex</span></a>
+		<a class="button-link" href="https://doi.org/10.1007/978-1-0716-4836-0_3" target="_blank" rel="noopener noreferrer">
+			<span class="button"><i class="fas fa-file-lines"></i> Chapter</span>
 		</a>
-		<i class="ai ai-google-scholar"></i> Cited by <a href='' id='TIPP-SD: A New Method for Species Detection in Microbiomes' target="_blank" rel="noopener noreferrer">0</a>
+		{% include cited_by.html id="" %}
 	</div>
   </div>
 </div>
-<div id="TIPP-SD-abstract" class="abstract">
-  In this study, we present TIPP-SD (i.e., TIPP for Species Detection), a new technique for species detection in a microbiome sample. TIPP-SD uses a modified version of TIPP3, which is a recently developed abundance profiling tool based on maximum likelihood phylogenetic placement into marker gene taxonomies. TIPP-SD depends on a parameter (i.e., threshold) for the required support for species detection, thus allowing us to compute a precision-recall curve as we vary this parameter. In comparing the precision-recall curves for TIPP-SD, TIPP3, Kraken2, Bracken, and Metapresence, we find that TIPP-SD improves on the other methods with respect to accuracy under conditions where some species occur in low abundance, or where there is sequencing error. Under easier conditions, TIPP-SD is close to the best of these methods. Finally, although TIPP-SD is slower than Kraken2 and Bracken, it is still fast enough to be used on large datasets.
+<div id="Chapter-abstract" class="abstract">
+  Phylogenetic placement is the problem of adding sequences to an existing phylogenetic tree. While many techniques have been developed for this problem, methods based on optimizing maximum likelihood, such as pplacer and EPA-ng, have been shown to provide the highest accuracy. Unfortunately, these methods are limited to at most moderately large placement trees due to their design. SCAMPP and Batch-SCAMPP are two methods that have been developed to improve the scalability of both pplacer and EPA-ng to very large trees, while maintaining high accuracy. Here, we describe these methods and show how to use them in two applications: metagenomics, including taxon identification and abundance profiling, and incrementally growing large trees. SCAMPP and Batch-SCAMPP are available in open-source form on GitHub and PyPI.
 </div>
-<div id="TIPP-SD-bibtex" class="bibtex">
-<pre><code>
-@article {Shen2025.08.27.672749,
-	author = {Shen, Chengze and Wedell, Eleanor and Pop, Mihai and Warnow, Tandy},
-	title = {TIPP-SD: A New Method for Species Detection in Microbiomes},
-	elocation-id = {2025.08.27.672749},
-	year = {2025},
-	doi = {10.1101/2025.08.27.672749},
-	publisher = {Cold Spring Harbor Laboratory},
-	URL = {https://www.biorxiv.org/content/early/2025/09/01/2025.08.27.672749},
-	eprint = {https://www.biorxiv.org/content/early/2025/09/01/2025.08.27.672749.full.pdf},
-	journal = {bioRxiv}
+<div id="Chapter-bibtex" class="bibtex">
+<pre><code>{% raw %}
+@incollection{wedell2026placement,
+  title={Phylogenetic Placement Using SCAMPP and Batch-SCAMPP},
+  author={Wedell, Eleanor and Shen, Chengze and Warnow, Tandy},
+  booktitle={Evolutionary Genomics: Methods and Protocols},
+  editor={Caetano-Anoll{\'e}s, Gustavo},
+  series={Methods in Molecular Biology},
+  volume={2981},
+  pages={37--52},
+  year={2026},
+  publisher={Springer},
+  doi={10.1007/978-1-0716-4836-0_3}
 }
-</code></pre>
+{% endraw %}</code></pre>
 </div>
-
 
 <hr style="margin-top:1cm;">
 <h2 id="Masters Thesis">Masters Thesis</h2>
@@ -502,7 +635,7 @@ isbn="978-3-031-82435-7"
 		<a class="button-link" href="{{ site.baseurl }}/assets/PDFs/WEDELL-THESIS-2022.pdf" target="_blank" rel="noopener noreferrer">
 			<span class="button"><i class="fas fa-file-pdf"></i> Pdf</span>
 		</a>
-		<i class="ai ai-google-scholar"></i> Cited by <a href='' id='SCAMPP: Scalable alignment-based phylogenetic placement' target="_blank" rel="noopener noreferrer">0</a>
+		{% include cited_by.html id="" %}
 	</div>
   </div>
 </div>
@@ -518,88 +651,26 @@ isbn="978-3-031-82435-7"
   at https://github.com/chry04/PLUSplacer.
 </div>
 <div id="MS-bibtex" class="bibtex">
-<pre><code>
+<pre><code>{% raw %}
   @phdthesis{wedell2022scampp,
     title={SCAMPP: Scalable alignment-based phylogenetic placement},
     author={Wedell, Eleanor},
     year={2022},
     school={University of Illinois at Urbana-Champaign}
   }
-</code></pre>
+{% endraw %}</code></pre>
 </div>  
 
         
 
   
-<!-- Commented model
 
-<div class="row">
-  <div class="column left">
-    <img src="{{ site.baseurl }}/assets/paper_pic.png" alt="pic from paper" width="200" >
-  </div>
-  <div class="column right">
-    <em>Title</em><br>
-    <strong>Jean-Baptiste Bouvier</strong>,  <br>
-    <a href="" target="_blank" rel="noopener noreferrer">Journal Name</a>, year <br>
-    <a onclick="toggleDisplay('paper1-abstract')">Abstract</a> |
-    <a onclick="toggleDisplay('paper1-bibtex')">Bibtex</a> |
-    <a href="{{site.baseurl}}/assets/PDFs/___.pdf" target="_blank" rel="noopener noreferrer">Pdf</a> |
-    <a href="https://arxiv.org/abs/___" target="_blank" rel="noopener noreferrer">ArXiv</a> |
-    <a href="https://github.com/Jean-BaptisteBouvier/___" target="_blank" rel="noopener noreferrer">GitHub</a> |
-    <a href="{{site.baseurl}}/assets/Slides/___.pdf" target="_blank" rel="noopener noreferrer">Slides</a> |
-	Cited by <a href='' id="title" target="_blank" rel="noopener noreferrer">0</a> <br>
-	
-	<a class="button-link" onclick="toggleDisplay('network-abstract')">
-		<span class="button"><i class="fas fa-list"></i> Abstract</span>
-	</a>
-	<a class="button-link" onclick="toggleDisplay('network-bibtex')">
-		<span class="button"><i class="fas fa-magnifying-glass"></i> Bibtex</span>
-	</a>
-	
-	<a class="button-link" href="{{ site.baseurl }}/assets/PDFs/Resilience_of_Linear_Networks__ArXiv_.pdf" target="_blank" rel="noopener noreferrer">
-		<span class="button"><i class="fas fa-file-pdf"></i> Pdf</span>
-	</a>
-
-	<a class="button-link" href="https://github.com/labicon/POLICEd-RL" target="_blank" rel="noopener noreferrer">
-		<span class="button"><i class="fab fa-github"></i> Code</span>
-	</a>
-
-	<a class="button-link" href="https://arxiv.org/abs/2306.16588" target="_blank" rel="noopener noreferrer">
-		<span class="button"><i class="ai ai-arxiv"></i> ArXiv</span>
-	</a>
-
-	<a class="button-link" href="https://jean-baptistebouvier.github.io/assets/blog_posts/policed_RL/" target="_blank" rel="noopener noreferrer">
-		<span class="button"><i class="fas fa-scroll"></i> Blog</span>
-	</a>
-	
-	<a class="button-link" href="https://jean-baptistebouvier.github.io/assets/blog_posts/policed_RL/" target="_blank" rel="noopener noreferrer">
-		<span class="button"><i class="fas fa-file-powerpoint"></i> Slides</span>
-	</a>
-	
-	<a class="button-link" href="https://jean-baptistebouvier.github.io/assets/blog_posts/policed_RL/" target="_blank" rel="noopener noreferrer">
-		<span class="button"><i class="fas fa-globe"></i> Website</span>
-	</a>
-  </div>
-</div>
-
-<div id="paper1-abstract" class="abstract">
-  abstract
-</div>
-<div id="paper1-bibtex" class="bibtex">
-<pre><code>
-@article{bouvier2023,
-  author = {},
-  title = {},
-  year = {2023}
-}
-</code></pre>
-</div>
--->
   
  
  
 <!-- Code to add the histogram of citations -->
-<script src="{{ site.baseurl }}/assets/js/chart.js"></script>
+<script>window.SCHOLAR_PER_YEAR = {{ site.data.scholar.per_year | jsonify }};</script>
+<script src="{{ site.baseurl }}/assets/js/chart.js?v={{ site.time | date: '%s' }}"></script>
 
 <!-- Code to add a button return to top -->
 <button onclick="topFunction()" id="topBtn" title="Go to top">Top</button>

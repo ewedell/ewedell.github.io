@@ -169,3 +169,35 @@ ol.custom-marker.parens-after.decimal > li::marker {
 .links {
 	margin-top: 5px;
 }
+
+/* Navigation: keep each link on one line and let the bar wrap between links */
+.masthead-title a {
+  display: inline-block;
+  white-space: nowrap;
+  margin: 0 0.45em;
+}
+
+/* Phones and narrow windows: stack image and text instead of side-by-side */
+@media (max-width: 600px) {
+  .masthead-title {
+    line-height: 1.7;
+  }
+  .column,
+  .column.left,
+  .column.right {
+    float: none !important;
+    width: auto !important;
+    margin-right: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 4px 0;
+  }
+  .column.left img {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+  }
+  .button {
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+}

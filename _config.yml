@@ -3,21 +3,20 @@
 # Setup
 title:               Eleanor Wedell
 #tagline:             Smart and Good Looking
-description:         Eleanor Wedell's Personal Website
-url:                 'http://ewedell.github.io'
+description:         Eleanor Wedell is a PhD student in Computer Science at the University of Illinois Urbana-Champaign, developing scalable algorithms for computational biology and network science.
+url:                 'https://www.eleanorwedell.com'
 baseurl:             ''
 
 # About/contact
 author:
   name:              Eleanor Wedell
-  url:               http://ewedell.github.io
+  url:               https://www.eleanorwedell.com
   email:             ewedell@gmail.com
 
 # Color scheme. Options: red, orange, magenta, cyan, blue, brown
 color-scheme: magenta
 
 # Permalinks
-permalink: pretty
 permalink: /:title/
 
 # Set encoding to UTF-8
@@ -46,6 +45,7 @@ exclude:
   - backstop_data
   - backstop.json
   - README.md
+  - scripts
 
 
 # Remote Theme

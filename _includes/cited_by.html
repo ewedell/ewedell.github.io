@@ -1,0 +1,10 @@
+{%- comment -%}
+  "Cited by N" link for one paper. Pass the paper's Google Scholar cluster id
+  (the number after "cites=" in its "Cited by" link on Scholar):
+    {% include cited_by.html id="12911586867405934236" %}
+  Leave id empty for papers Scholar hasn't recorded any citations for yet.
+{%- endcomment -%}
+{%- assign paper = site.data.scholar.papers[include.id] -%}
+<i class="ai ai-google-scholar"></i> Cited by {% if paper -%}
+<a href="https://scholar.google.com/scholar?oi=bibs&hl=en&cites={{ include.id }}" target="_blank" rel="noopener noreferrer">{{ paper.citations }}</a>
+{%- else -%}0{%- endif -%}

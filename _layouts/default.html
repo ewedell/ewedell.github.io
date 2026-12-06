@@ -16,7 +16,7 @@
             {% for node in pages_list %}
               {% if node.title != null and node.url != "/404.html" %}
                 {% if node.layout == "page" %}
-                  &nbsp; &nbsp; <a href="{{ site.baseurl }}{{ node.url }}">{{ node.title }}</a>
+                  <a href="{{ site.baseurl }}{{ node.url }}">{{ node.title }}</a>
                 {% endif %}
               {% endif %}
             {% endfor %}
@@ -31,20 +31,5 @@
       </main>
     </div>
 
-    <script>
-    // Highlight search Query
-    var url = window.location.href;
-      if (url.lastIndexOf("?q=") > 0) {
-        // get the index of the parameter, add three (to account for length)
-        var stringloc = url.lastIndexOf("?q=") + 3;
-        // get the substring (query) and decode
-        var searchquery = decodeURIComponent(url.substr(stringloc));
-        // regex matches at beginning of line, end of line or word boundary, useful for poetry
-        var regex = new RegExp("(?:^|\\b)(" + searchquery + ")(?:$|\\b)", "gim");
-        // get, add mark and then set content
-        var content = document.getElementById("main").innerHTML;
-        document.getElementById("main").innerHTML = content.replace(regex, "<mark>$1</mark>");
-      }
-    </script>
   </body>
 </html>

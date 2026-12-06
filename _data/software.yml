@@ -1,0 +1,112 @@
+# Software page content (rendered by Software.html).
+# Each group is a research area; each tool needs name, summary and code.
+# Optional: role (your authorship on the paper), docs (usage documentation), tags, install (shell commands), paper_title + paper_url.
+
+- area: Phylogenetic Placement
+  id: placement
+  intro: >-
+    Adding new sequences into an existing phylogenetic tree, using maximum likelihood,
+    on trees far larger than standard placement methods can handle.
+  tools:
+    - name: BSCAMPP
+      role: First author
+      summary: >-
+        Batch-scaled phylogenetic placement. Places many query sequences into trees with
+        hundreds of thousands of leaves, with runtime that grows sublinearly in the number
+        of queries. Uses EPA-ng (default) or pplacer as the placement engine.
+      tags: [Python, C++, OpenMP, TreeSwift]
+      code: https://github.com/ewedell/BSCAMPP
+      install: |
+        pip install bscampp
+        run_bscampp.py -i [raxml best model] -t [reference tree] -a [alignment file]
+      paper_title: IEEE/ACM TCBB 2025
+      paper_url: https://doi.org/10.1109/TCBBIO.2025.3562281
+
+    - name: SCAMPP
+      role: First author
+      summary: >-
+        Scales pplacer and EPA-ng to trees with up to 200,000 leaves by placing each query
+        into a small, query-specific subtree. Designed for accuracy; now included in the
+        BSCAMPP package.
+      tags: [Python, C++, OpenMP, TreeSwift]
+      code: https://github.com/ewedell/BSCAMPP
+      install: |
+        pip install bscampp
+        run_scampp.py -i [raxml best model] -t [reference tree] -a [alignment file]
+      paper_title: IEEE/ACM TCBB 2022
+      paper_url: https://doi.org/10.1109/TCBB.2022.3170386
+
+- area: Microbiome Analysis
+  id: microbiome
+  intro: >-
+    Phylogeny-based methods for metagenomic reads that stay accurate with sequencing errors
+    and with species whose genomes are not in public reference databases.
+  tools:
+    - name: TIPP-SD
+      role: Co-first author
+      summary: >-
+        Species detection in microbiome samples, built on TIPP3 (below) and installed with it. Most accurate of the methods
+        tested when species abundances vary widely or reads contain sequencing errors.
+      tags: [Python, Java, BLAST, DendroPy]
+      code: https://github.com/c5shen/TIPP3
+      install: |
+        pip install tipp3
+        run_tipp3.py detection -h
+      paper_title: PLOS Computational Biology 2026
+      paper_url: https://doi.org/10.1371/journal.pcbi.1014347
+
+    - name: TIPP3 and TIPP3-fast
+      role: Co-author
+      summary: >-
+        Abundance profiling and taxonomic identification of metagenomic reads, using
+        phylogenetic placement into marker-gene taxonomies. Most accurate on long reads and on
+        reads from genomes missing from the reference database. TIPP3-fast is the default mode.
+      tags: [Python, Java, BLAST, DendroPy]
+      code: https://github.com/c5shen/TIPP3
+      install: |
+        pip install tipp3
+        tipp3 -h
+      paper_title: PLOS Computational Biology 2025
+      paper_url: https://doi.org/10.1371/journal.pcbi.1012593
+
+- area: Network Clustering
+  id: networks
+  intro: >-
+    Community detection on large networks, from center-periphery structure to consensus
+    clustering on networks with millions of nodes.
+  tools:
+    - name: FastEnsemble
+      role: Co-author
+      summary: >-
+        Consensus clustering that combines many runs of a clustering method (such as Leiden)
+        into a more accurate and stable result. The most accurate method on networks with less
+        obvious clusters; runs on networks with more than 3 million nodes.
+      tags: [Python, C++, NetworkX, igraph]
+      code: https://github.com/ytabatabaee/fast-ensemble
+      install: |
+        pip install fast-ensemble-clustering
+        fast-ensemble-clustering -n <edge-list> -o <output-membership>
+      paper_title: PLOS Complex Systems 2025
+      paper_url: https://doi.org/10.1371/journal.pcsy.0000069
+
+    - name: IKC and the center-periphery pipeline
+      role: First author
+      summary: >-
+        A four-stage pipeline for finding communities with center-periphery structure in large
+        citation networks. Stage 1 runs iterative k-core clustering (IKC) to find dense cores;
+        optional Stages 2 and 3 split large clusters with Graclus and add peripheral members;
+        Stage 4 (kmp-parsing) keeps only valid clusters and labels each node as core or non-core.
+        The commands below run Stages 1 and 4, which give core members only; the Docs link has
+        the exact commands for every stage. Input is a tab-separated edge list with nodes
+        numbered from 0.
+      tags: [Python, NetworKit]
+      code: https://github.com/chackoge/ERNIE_Plus/tree/master/Illinois/clustering/eleanor/code
+      docs: https://github.com/chackoge/ERNIE_Plus/blob/master/Illinois/clustering/supplementary_information.pdf
+      install: |
+        pip install networkit
+        B=https://raw.githubusercontent.com/chackoge/ERNIE_Plus/master/Illinois/clustering/eleanor/code
+        for f in IKC.py parsing_clusters.py clusterstat.py; do curl -O $B/$f; done
+        python3 IKC.py -e network.tsv -o ikc.csv -k 10
+        python3 parsing_clusters.py -e network.tsv -c ikc.csv -o clusters.csv -k 10 -p 2 -f False
+      paper_title: Quantitative Science Studies 2022
+      paper_url: https://doi.org/10.1162/qss_a_00184

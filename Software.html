@@ -2,93 +2,83 @@
 layout: page
 title: Software
 ---
-
 <head>
-  <title>Software</title>
-  <style>
-    .abstract, .bibtex {
-      display: none;
-      font-size: 14px;
-	  margin-top:-10mm;
-	  margin-bottom:10mm;
-    }
-	.column {
-		margin-bottom:-5mm;
-	}
-	.row {
-		margin-top:5mm;
-		margin-bottom:10mm;
-	}
-    a { 
-      color: #0000EE;
-      cursor: pointer;
-    }
-	pre {
-	  padding: 10px;
-	}
-  .left{
-    width: 35%;
+<style>
+  /* Shared styles are in pages_style.css */
+  .area-intro { font-size: 17px; color: #444; margin-top: -2mm; }
+  .tool {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 0 0 6mm 0;
   }
-	.right {
-	  width: 65%;
-	  font-size: 16px;
-	}	
-	table, tr, td {
-		border: none;
-	}
-  </style>
-  <script>
-    function toggleDisplay(id) {
-      var element = document.getElementById(id);
-      if (!element.style.display || element.style.display === "none") {
-        element.style.display = "block";
-      } else {
-        element.style.display = "none";
-      }
-    }
-  </script>
-  
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/academicons.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  
+  .tool-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+  .tool-name { font-size: 22px; font-weight: bold; margin: 0; }
+  .tool-role { font-size: 13px; color: #666; }
+  .tool-links { margin-left: auto; }
+  .tool p { font-size: 16px; margin: 8px 0; }
+  .tags span {
+    display: inline-block;
+    font-size: 12px;
+    background: #eee;
+    border-radius: 10px;
+    padding: 1px 8px;
+    margin: 0 4px 4px 0;
+  }
+  .tool pre {
+    font-size: 13px;
+    background: #f6f6f6;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin: 8px 0 0 0;
+    overflow-x: auto;
+  }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
 
+<p>
+  Open-source tools from my research. Each one is described in a peer-reviewed paper
+  (see <a href="{{ site.baseurl }}/Publications/">Publications</a>), and most install with <code>pip</code>.
+</p>
 
-
-
-
-
-<ul style="margin-top:1cm;">
-	<li> <a style="color:#454545; text-decoration:none;" href="#SCAMPP and BSCAMPP">SCAMPP and BSCAMPP</a> </li>
-	<li> <a style="color:#454545; text-decoration:none;" href="#IKC">IKC</a> </li>
-	<li> <a style="color:#454545; text-decoration:none;" href="#TIPP3 and TIPP-SD">TIPP3 and TIPP-SD</a> </li>
-	<li> <a style="color:#454545; text-decoration:none;" href="#FastEnsemble">FastEnsemble</a> </li>
+<ul>
+{%- for group in site.data.software %}
+  <li><a style="color:#454545; text-decoration:none;" href="#{{ group.id }}">{{ group.area }}</a>:
+    {% for tool in group.tools %}{{ tool.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</li>
+{%- endfor %}
 </ul>
 
+{% for group in site.data.software %}
+<hr style="margin-top:1cm;">
+<h2 id="{{ group.id }}">{{ group.area }}</h2>
+<p class="area-intro">{{ group.intro }}</p>
 
-
-<div class="row">
-  <div class="column" width="40%">
-	<a class="button-link" href="https://github.com/ewedell" target="_blank" rel="noopener noreferrer">
-		<span class="button">
-			<i class="GitHub"></i>
-			<span>GitHub</span>
-		</span>
-	</a>
+{% for tool in group.tools %}
+<div class="tool">
+  <div class="tool-head">
+    <h3 class="tool-name">{{ tool.name }}</h3>
+    {% if tool.role %}<span class="tool-role">{{ tool.role }}</span>{% endif %}
+    <span class="tool-links">
+      <a class="button-link" href="{{ tool.code }}" target="_blank" rel="noopener noreferrer"><span class="button"><i class="fab fa-github"></i> Code</span></a>
+      {% if tool.docs %}<a class="button-link" href="{{ tool.docs }}" target="_blank" rel="noopener noreferrer"><span class="button"><i class="fas fa-book"></i> Docs</span></a>{% endif %}
+      {% if tool.paper_url %}<a class="button-link" href="{{ tool.paper_url }}" target="_blank" rel="noopener noreferrer" title="{{ tool.paper_title }}"><span class="button"><i class="fas fa-file-lines"></i> Paper</span></a>{% endif %}
+    </span>
   </div>
+  <p>{{ tool.summary }}</p>
+  <div class="tags">{% for tag in tool.tags %}<span>{{ tag }}</span>{% endfor %}{% if tool.paper_title %}<span>{{ tool.paper_title }}</span>{% endif %}</div>
+  {% if tool.install %}<pre><code>{{ tool.install | strip | xml_escape }}</code></pre>{% endif %}
 </div>
-  
-  
-<!--   
-  
-<hr style="margin-top:1cm;"> 
-<h2 id="SCMAPP and BSCAMPP">SCAMPP and BSCAMPP</h2> -->
+{% endfor %}
+{% endfor %}
+
+<p style="margin-top:1cm;">
+  More on <a href="https://github.com/ewedell" target="_blank" rel="noopener noreferrer">GitHub</a>.
+</p>
 
 <!-- Code to add a button return to top -->
 <button onclick="topFunction()" id="topBtn" title="Go to top">Top</button>
 <script src="{{ site.baseurl }}/assets/js/top_button.js" ></script>
 
- 
-  
 </body>

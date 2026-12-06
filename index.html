@@ -4,50 +4,107 @@ title: "Home"
 ---
 <head>
 <style>
-	/* Everything is in `page_style.css`*/
+  /* Shared styles are in pages_style.css */
+  .profile { display: flex; align-items: center; gap: 28px; margin: 6mm 0 8mm 0; }
+  .profile img {
+    width: 180px; height: 180px; flex: 0 0 180px;
+    border-radius: 50%;
+    object-fit: cover; object-position: 50% 30%;
+  }
+  .profile h1 { margin: 0 0 4px 0; font-size: 34px; }
+  .profile .role { font-size: 18px; line-height: 1.45; color: #444; margin: 0 0 10px 0; }
+  .profile .links .button-link { display: inline-block; margin: 0 4px 6px 0; }
+  .profile .links .button { padding: 4px 10px; font-size: 15px; }
+  @media (max-width: 600px) {
+    .profile { flex-direction: column; text-align: center; gap: 12px; }
+  }
 </style>
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/academicons.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
 
 
+<div class="profile">
+  <img src="{{ site.baseurl }}/assets/pictures/eleanor_wedell_photo.jpg" alt="Photo of Eleanor Wedell">
+  <div>
+    <h1>Eleanor Wedell</h1>
+    <p class="role">
+      PhD Student in Computer Science<br>
+      Siebel School of Computing and Data Science, University of Illinois Urbana-Champaign<br>
+      Advisor: <a href="https://tandy.cs.illinois.edu/" target="_blank" rel="noopener noreferrer">Tandy Warnow</a>
+    </p>
+    <div class="links">
+      <a class="button-link" href="{{ site.baseurl }}/assets/PDFs/Eleanor_Wedell_CV.pdf" target="_blank" rel="noopener noreferrer"><span class="button"><i class="fas fa-file-pdf"></i> CV</span></a>
+      <a class="button-link" href="mailto:ewedell2@illinois.edu"><span class="button"><i class="fas fa-envelope"></i> Email</span></a>
+      <a class="button-link" href="https://scholar.google.com/citations?user=TA-2sd0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer"><span class="button"><i class="ai ai-google-scholar"></i> Scholar</span></a>
+      <a class="button-link" href="https://github.com/ewedell" target="_blank" rel="noopener noreferrer"><span class="button"><i class="fab fa-github"></i> GitHub</span></a>
+      <a class="button-link" href="https://orcid.org/0000-0002-7911-9156" target="_blank" rel="noopener noreferrer"><span class="button"><i class="ai ai-orcid"></i> ORCID</span></a>
+      <a class="button-link" href="https://www.linkedin.com/in/eleanor-wedell-56a299102/" target="_blank" rel="noopener noreferrer"><span class="button"><i class="fab fa-linkedin"></i> LinkedIn</span></a>
+    </div>
+  </div>
+</div>
+
 <div class="introduction">
   <p>
-    I am a fourth year PhD student in the Siebel School of Computing and Data Science at the University 
-    of Illinois, working with Tandy Warnow.  Earlier I completed my MS in Computer Science at UIUC and 
-    was named a Siebel Scholar class of 2022, and received an honorable mention for the 
-    NSF-GRFP. Since starting my PhD I have continued work under a SURGE Fellowship, the Wing Kai Cheng 
-    Fellowship, and the Debra and Ira Cohen Graduate Fellowship in Computer Science. 
+    I am a fifth-year PhD student and expect to graduate in May 2027.
+    I previously completed my MS in Computer Science at UIUC, where I was named a Siebel Scholar (class of 2022) and
+    received an honorable mention for the NSF-GRFP. During my PhD I have been supported by a SURGE Fellowship,
+    the Wing Kai Cheng Fellowship, the Debra and Ira Cohen Graduate Fellowship in Computer Science, and a
+    University Block Grant Fellowship.
   </p>
 
   <p>
-    I do applied algorithms research in two different areas: <strong>network science and computational biology</strong>. 
+    I do applied algorithms research in two areas: <strong>network science and computational biology</strong>,
+    aiming for the best accuracy of current methods while scaling to large, difficult datasets.
   </p>
   <p>
-    My MS degree contributed the SCAMPP method for phylogenetic placement (adding sequences into a phylogenetic tree) under maximum likelihood.  
-    My PhD work has developed Batch-SCAMPP, an improved version of SCAMPP designed for placing thousands to millions of sequences into the phylogenetic tree.  
-    I have also co-developed TIPP3, a new method for abundance profiling of reads in microbiome samples, 
-    which has superior accuracy to all current methods under most conditions. 
-    I work on the problem of community detection, also known as clustering, on large networks, 
-    where I have contributed a method for core-periphery community detection (IKC, or Iterative k-core clustering) 
-    and an ensemble method (FastEnsemble) for community detection.  
-    I am currently working on evaluating TIPP3 for taxon presence/absence in microbial data and 
-    a new method for adding sequences into multiple sequence alignments. 
-    <!-- The broad question I am exploring is: <strong></strong> -->
+    In computational biology, I developed SCAMPP and BSCAMPP, which enable maximum-likelihood phylogenetic placement
+    (adding sequences into an existing phylogenetic tree) on trees with hundreds of thousands of leaves.
+    I co-developed TIPP3, for abundance profiling of metagenomic reads, and TIPP-SD, for species detection in microbiomes;
+    both are more accurate than current methods when reads contain sequencing errors or come from species whose
+    genomes are not in public databases.
+    In network science, I work on community detection (clustering) in large networks, where I developed IKC
+    (Iterative k-core clustering) for center-periphery community structure and co-developed FastEnsemble,
+    a scalable ensemble clustering method for networks with millions of nodes.
   </p>
-
-  <center><img src="{{ site.baseurl }}/assets/pictures/eleanor_wedell_photo.jpg" alt="profile pic" title="Eleanor Wedell" width="295.5" height="197"></center>
-</div>
-
-<div>
-  <p style="text-align:center">
-    <a href="{{ site.baseurl }}/assets/PDFs/Eleanor_s_Resume.pdf" target="_blank" rel="noopener noreferrer">CV</a> |
-    <a href="mailto:ewedell2@illinois.edu">Email</a> |
-    <a href="https://github.com/ewedell" target="_blank" rel="noopener noreferrer">GitHub</a> |
-    <a href="https://www.linkedin.com/in/eleanor-wedell-56a299102/" target="_blank" rel="noopener noreferrer">LinkedIn</a> |
-    <a href="https://scholar.google.com/citations?user=TA-2sd0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a> <br>
-    <center><a href="https://illinois.edu/" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/logos/UIUC.png" alt="logo UIUC" width="300" /></a></center>
+  <p>
+    My current work extends my methods for microbiome analysis and develops new methods for multiple sequence
+    alignment of large datasets with sequence length heterogeneity.
+    See my <a href="{{ site.baseurl }}/Software/">software</a> and <a href="{{ site.baseurl }}/Publications/">publications</a>.
   </p>
 </div>
+
+
+<style>
+  .news { list-style: none; padding-left: 0; margin: 0; }
+  .news li { display: flex; gap: 1em; font-size: 17px; margin-bottom: 3mm; }
+  .news-date { flex: 0 0 7em; color: #666; }
+  .news-earlier summary { font-size: 16px; color: #666; cursor: pointer; margin-bottom: 3mm; }
+  @media (max-width: 600px) {
+    .news li { flex-direction: column; gap: 0; }
+  }
+</style>
+
+<hr>
+<h2>News</h2>
+<ul class="news">
+{%- for item in site.data.news limit: 5 %}
+  <li><span class="news-date">{{ item.date }}</span><span>{{ item.text }}</span></li>
+{%- endfor %}
+</ul>
+{%- if site.data.news.size > 5 %}
+<details class="news-earlier">
+  <summary>Earlier news</summary>
+  <ul class="news">
+  {%- for item in site.data.news offset: 5 %}
+    <li><span class="news-date">{{ item.date }}</span><span>{{ item.text }}</span></li>
+  {%- endfor %}
+  </ul>
+</details>
+{%- endif %}
+
+<center style="margin-top:1cm;"><a href="https://illinois.edu/" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/logos/UIUC.png" alt="logo UIUC" width="300" /></a></center>
 
 
 </body>

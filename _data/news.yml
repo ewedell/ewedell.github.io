@@ -1,0 +1,45 @@
+# News on the home page, newest first. The first 5 are shown; the rest
+# appear under "Earlier news". `text` may contain HTML links.
+
+- date: May 2026
+  text: >-
+    TIPP-SD, our method for species detection in microbiomes, is published in
+    <a href="https://doi.org/10.1371/journal.pcbi.1014347" target="_blank" rel="noopener noreferrer"><em>PLOS Computational Biology</em></a>.
+
+- date: Apr 2026
+  text: >-
+    Book chapter "Phylogenetic Placement Using SCAMPP and Batch-SCAMPP" published in
+    <a href="https://doi.org/10.1007/978-1-0716-4836-0_3" target="_blank" rel="noopener noreferrer"><em>Evolutionary Genomics: Methods and Protocols</em></a>
+    (Methods in Molecular Biology).
+
+- date: Spring 2026
+  text: >-
+    Co-organized a mini-conference for UIUC bioinformatics and computational biology students and faculty.
+
+- date: Oct 2025
+  text: >-
+    Presented TIPP-SD at ACM-BCB 2025.
+
+- date: Oct 2025
+  text: >-
+    The extended FastEnsemble paper is published in
+    <a href="https://doi.org/10.1371/journal.pcsy.0000069" target="_blank" rel="noopener noreferrer"><em>PLOS Complex Systems</em></a>.
+
+- date: Aug 2025
+  text: >-
+    Gave an overview and software demo of SCAMPP and BSCAMPP at the IMSI workshop on
+    large-scale sequence alignment and phylogenies.
+
+- date: Jul 2025
+  text: >-
+    BSCAMPP is published in
+    <a href="https://doi.org/10.1109/TCBBIO.2025.3562281" target="_blank" rel="noopener noreferrer"><em>IEEE/ACM Transactions on Computational Biology and Bioinformatics</em></a>.
+
+- date: Apr 2025
+  text: >-
+    TIPP3 and TIPP3-fast are published in
+    <a href="https://doi.org/10.1371/journal.pcbi.1012593" target="_blank" rel="noopener noreferrer"><em>PLOS Computational Biology</em></a>.
+
+- date: Jan 2025
+  text: >-
+    Awarded the Debra and Ira Cohen Graduate Fellowship in Computer Science and a University Block Grant Fellowship.

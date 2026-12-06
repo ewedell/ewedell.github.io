@@ -1,0 +1,11 @@
+# Jekyll build output and caches (GitHub Actions builds the site fresh)
+_site/
+.jekyll-cache/
+.sass-cache/
+.jekyll-metadata
+
+# OS clutter
+.DS_Store
+
+# Python
+__pycache__/
