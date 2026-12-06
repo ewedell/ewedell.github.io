@@ -113,18 +113,26 @@ def check(data, old):
     return problems
 
 
+def fail(message):
+    """Exit with an error; on GitHub Actions also show it as a run annotation."""
+    import os
+    if os.environ.get("GITHUB_ACTIONS"):
+        print("::error title=Google Scholar refresh::" + message.replace("%", "%25").replace("\n", "%0A"))
+    sys.exit(message)
+
+
 def main():
     force = "--force" in sys.argv[1:]
     try:
         data = parse(fetch(URL))
     except Exception as exc:
-        sys.exit(f"Scholar update failed, keeping existing data: {exc}")
+        fail(f"Scholar update failed, keeping existing data: {exc!r}")
 
     OUT.parent.mkdir(exist_ok=True)
     old = json.loads(OUT.read_text()) if OUT.exists() else None
     problems = check(data, old)
     if problems and not force:
-        sys.exit("Scholar data looks wrong, keeping existing data:\n  - " + "\n  - ".join(problems)
+        fail("Scholar data looks wrong, keeping existing data:\n  - " + "\n  - ".join(problems)
                  + "\nIf these changes are real, rerun with --force.")
     # Always write, so "updated" records the last successful check. The weekly
     # commit this produces also keeps GitHub from disabling the schedule after
