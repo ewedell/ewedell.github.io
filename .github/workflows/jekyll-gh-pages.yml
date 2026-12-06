@@ -9,13 +9,14 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-  # Refresh Google Scholar citations every Monday at 06:00 UTC
+  # Weekly freshness check of the citation data (Tuesdays, after the Monday
+  # refresh on Eleanor's computer). Only the scholar-freshness job runs then.
   schedule:
-    - cron: "0 6 * * 1"
+    - cron: "0 15 * * 2"
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
-  contents: write  # to commit refreshed _data/scholar.json
+  contents: read
   pages: write
   id-token: write
 
@@ -28,27 +29,11 @@ concurrency:
 jobs:
   # Build job
   build:
+    if: ${{ github.event_name != 'schedule' }}
     runs-on: ubuntu-latest
-    outputs:
-      scholar: ${{ steps.scholar.outcome }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Refresh Google Scholar data
-        id: scholar
-        # If Scholar blocks the request or the data fails its sanity checks, keep the
-        # last committed data and deploy anyway; the scholar-alert job below then
-        # marks the run as failed so GitHub emails you.
-        continue-on-error: true
-        run: python3 scripts/update_scholar.py
-      - name: Commit refreshed Scholar data
-        run: |
-          if ! git diff --quiet -- _data/scholar.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Update Google Scholar citations" -- _data/scholar.json
-            git push
-          fi
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Build with Jekyll
@@ -71,14 +56,25 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
 
-  # Fails the run (which triggers GitHub's failure email) when the Scholar refresh
-  # failed. The site has already been deployed with the previous citation data.
-  scholar-alert:
-    needs: [build, deploy]
-    if: ${{ needs.build.outputs.scholar == 'failure' }}
+  # Google Scholar blocks GitHub's servers, so citations are refreshed weekly on
+  # Eleanor's computer (scripts/local_refresh.sh) and pushed here. This job fails,
+  # which makes GitHub email you, if that data is more than 3 weeks old.
+  scholar-freshness:
     runs-on: ubuntu-latest
     steps:
-      - name: Report Scholar refresh failure
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Check citation data is recent
         run: |
-          echo "::error::Google Scholar refresh failed, so the website still shows the previous citation numbers. Open the build job's 'Refresh Google Scholar data' step to see why. If Scholar blocked the request, it will usually work next week, or you can run python3 scripts/update_scholar.py locally and push."
-          exit 1
+          python3 - <<'PY'
+          import datetime, json, sys
+          updated = datetime.date.fromisoformat(json.load(open("_data/scholar.json"))["updated"])
+          age = (datetime.date.today() - updated).days
+          print(f"Citation data last updated {updated} ({age} days ago).")
+          if age > 21:
+              print(f"::error title=Citations out of date::The website's Google Scholar numbers were last "
+                    f"updated {age} days ago. The weekly refresh on your computer hasn't published since "
+                    f"{updated}. Check ~/.local/state/scholar-refresh.log on that computer, or run "
+                    f"scripts/local_refresh.sh by hand.")
+              sys.exit(1)
+          PY

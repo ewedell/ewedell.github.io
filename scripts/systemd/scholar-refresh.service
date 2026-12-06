@@ -1,0 +1,8 @@
+[Unit]
+Description=Refresh Google Scholar citations for eleanorwedell.com
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/Documents/Personal/Website/ewedell.github.io/scripts/local_refresh.sh

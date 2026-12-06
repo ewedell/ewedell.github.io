@@ -2,14 +2,16 @@
 """Fetch citation metrics from a Google Scholar profile into _data/scholar.json.
 
 Run from anywhere:  python3 scripts/update_scholar.py
-GitHub Actions also runs it on a schedule (.github/workflows/jekyll-gh-pages.yml).
+Google Scholar blocks GitHub's servers, so this runs weekly on Eleanor's
+computer via scripts/local_refresh.sh (systemd timer in scripts/systemd/),
+which also commits and pushes the result.
 
 If Scholar blocks the request, the page can't be parsed, or the new numbers
 fail the sanity checks in check() (for example a paper vanished or counts
 dropped sharply, which usually means Scholar changed its page), the script
 exits with an error and leaves the existing JSON untouched, so the site keeps
-showing the last good numbers. The GitHub workflow then fails, which sends
-you an email.
+showing the last good numbers. local_refresh.sh then shows a desktop
+notification, and GitHub emails you if the data goes 3 weeks without an update.
 
 If a change is real (e.g. Scholar merged two versions of a paper), update the
 Scholar ids in Publications.html if needed and rerun with --force.
